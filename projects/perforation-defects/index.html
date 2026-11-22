@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="../../assets/css/main.css?v=e970dd10">
+<link rel="stylesheet" href="../../assets/css/main.css?v=e1e76d69">
 <script src="../../assets/js/main.js?v=1052202a"></script>
 </head>
 <body>
@@ -42,10 +42,10 @@
 
 <div class="post-header">
 <h1 class="post-title">Perforation Defect Detection for Industrial Inspection</h1>
-<p class="post-description">UW–Madison FEAP Lab · 2025–2026 · IEOM 2nd place · IISE QCRE Data Challenge 3rd of 33 · Co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin</p>
+<p class="post-description">UW–Madison FEAP Lab · 2025–2026 · Co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin</p>
 </div>
 <div class="content">
-<p>An industry partner had about 25,000 unlabeled images of perforated material and needed defects found and classified automatically. Hand-labeling all of them was not an option, so most of the work went into deciding <i>which</i> images to label and how to label the rest automatically.</p>
+<p>An industry partner had about 25,000 unlabeled images of perforated material and needed defects found and classified automatically. Hand-labeling all of them was not an option, so most of the work went into deciding which images to label and how to label the rest automatically.</p>
 
 <div class="figure"><img src="../../assets/img/projects/defect_poster.jpg" alt="IEOM 2026 poster"><figcaption>Our poster at IEOM 2026 in Milwaukee, which won 2nd Place in the Senior Capstone Design Competition. <a href="../../assets/pdf/IEOM2026_poster_Yun.pdf">PDF</a></figcaption></div>
 
@@ -55,13 +55,10 @@
 <li>Co-wrote the sampling and pseudo-labeling methods for the manuscript, and evaluated the adaptive-thresholding pseudo-labeler with component ablations and a six-parameter sensitivity analysis.</li>
 <li>Under a center-based localization metric, the pseudo-labeler located <b>93.4% of 852 regions</b> across 213 images with 18 false boxes, and stayed at 92–95% across every sensitivity setting.</li>
 <li>Designed that center-based metric after finding that over-padded ground-truth boxes made IoU@0.5 penalize detections that were actually correct.</li>
-<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge.</li>
-<li>Reproduced the detector later in Detectron2, reaching AP 85.0 and AP50 97.6 on 178 validation images.</li>
+<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge, where we placed 3rd of 33 teams.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/defect_flow.jpg" alt="Adaptive thresholding pseudo-label flow"><figcaption>The pseudo-labeling flow: dual-stage detector, geometric filter, dot association, NMS, auto pseudo-label.</figcaption></div>
-
-<div class="figure" style="max-width:520px;margin-left:auto;margin-right:auto"><img src="../../assets/img/projects/defect_f1.jpg" alt="Active learning accuracy gain chart"><figcaption>A second round of training with active-learning curation raised classifier micro-F1 (from the poster).</figcaption></div>
 </div>
 <a class="back-link" href="../">All projects</a>
 

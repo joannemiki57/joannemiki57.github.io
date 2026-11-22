@@ -1,4 +1,4 @@
-/* Layout and look modeled on the al-folio Jekyll theme, recolored in UW–Madison red. */
+/* Site styles. UW–Madison red as the accent color. */
 
 :root {
   --theme: #c5050c;          /* UW–Madison "Badger red" */
@@ -708,3 +708,5 @@ a.hcard:hover .card-title { color: var(--theme); }
 /* life graph labels stay readable on phones */
 @media (max-width: 540px) { .jg-year { font-size: 28px; } }
 .pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 600; }
+.side-list { max-width: 46rem; }
+.fig-row { align-items: start; }
