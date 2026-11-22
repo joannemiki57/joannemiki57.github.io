@@ -424,7 +424,7 @@ JOURNEY_LINKS = {
     "3rd of 33, IISE QCRE Data Challenge": ("See the LinkedIn post", "https://www.linkedin.com/feed/update/urn:li:share:7450645378946846720/"),
     "Co-founded RTOS": ("Visit the website", "https://www.rltosim.com/"),
 }
-YEAR_TICKS = [2004, 2014, 2022, 2025, 2026]
+STAGES = [("Childhood", "Childhood"), ("Middle–High School", "School"), ("B.S.", "B.S."), ("M.S.", "M.S.")]
 
 
 def _hermite_path(xs, ys):
@@ -449,7 +449,7 @@ def _hermite_path(xs, ys):
 
 
 def journey_html():
-    W, H = 800, 250
+    W, H = 800, 256
     X0, X1 = 24, 776
     Y0, Y1 = 206, 18                   # baseline and top
     TOP = 10.5                         # levels above this are clipped to the top (the ? point)
@@ -481,19 +481,24 @@ def journey_html():
 
     labels = (f'<text class="jg-note" x="{fx(turn):.1f}" y="{fy(JOURNEY[turn][6]) + 24:.1f}">Turning point</text>'
               f'<text class="jg-note" x="{fx(now) - 12:.1f}" y="{fy(JOURNEY[now][6]) - 8:.1f}" text-anchor="end">Now</text>')
-    years = []
-    for y in YEAR_TICKS:
-        k = next((k for k, j in enumerate(JOURNEY) if int(j[0]) == y), None)
-        if k is not None:
-            anchor = "start" if k == 0 else "middle"
-            minor = " jg-minor" if y in (2014, 2022, 2025) else ""
-            years.append(f'<text class="jg-year{minor}" x="{fx(k):.1f}" y="{Y0 + 30}" text-anchor="{anchor}">{y}</text>')
+    # Life stages, drawn as quiet dividers with names under the axis.
+    def stage(t):
+        return 0 if t < 2017 else 1 if t < 2023 else 2 if t < 2026.65 else 3
+    st = [stage(j[0]) for j in JOURNEY]
+    cuts = [k for k in range(1, n) if st[k] != st[k - 1]]
+    edges = [X0] + [(fx(k - 1) + fx(k)) / 2 for k in cuts] + [X1]
+    stages = []
+    for e in edges[1:-1]:
+        stages.append(f'<line class="jg-split" x1="{e:.1f}" x2="{e:.1f}" y1="{Y1 - 6}" y2="{Y0 + 16}"/>')
+    for (lo, hi), (long, short) in zip(zip(edges, edges[1:]), STAGES):
+        mid = (lo + hi) / 2
+        stages.append(f'<text class="jg-stage" x="{mid:.1f}" y="{Y0 + 34}"><tspan class="jg-long">{long}</tspan><tspan class="jg-short">{short}</tspan></text>')
     svg = f"""<svg class="jg-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Life graph, 2004 to 2027">
 <line class="jg-axis" x1="{X0}" x2="{X1}" y1="{Y0 + 10}" y2="{Y0 + 10}"/>
 <path class="jg-line" d="{path}"/>
 <path class="jg-future" d="M{xs[-1]:.1f},{ys[-1]:.1f} Q{nx - 4:.1f},{ys[-1]:.1f} {nx:.1f},{ny + 8:.1f}"/>
 {labels}
-{''.join(years)}
+{''.join(stages)}
 {''.join(pts)}
 </svg>"""
     return f"""<div class="journey" data-start="{now}">
