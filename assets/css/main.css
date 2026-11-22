@@ -664,7 +664,7 @@ footer { position: static; background: none; color: var(--text-muted); border-to
   .profile .caption { display: none; }
 }
 
-/* ---------- round 2: own typography, quieter publication controls ---------- */
+/* ---------- typography and publication controls ---------- */
 body { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 300; }
 .navbar, .nav-links, .post-description, .project-meta, .card-sub, .side-sub, .side-tags, .card-tags,
 .cv-item .when, .links, .abbr, .jg-meta, .jg-nav, .jg-legend, .news-table th, .facts dt, footer, .figure figcaption,
