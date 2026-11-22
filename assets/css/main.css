@@ -665,7 +665,7 @@ footer { position: static; background: none; color: var(--text-muted); border-to
 }
 
 /* ---------- round 2: own typography, quieter publication controls ---------- */
-body { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-size: 17px; }
+body { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 300; }
 .navbar, .nav-links, .post-description, .project-meta, .card-sub, .side-sub, .side-tags, .card-tags,
 .cv-item .when, .links, .abbr, .jg-meta, .jg-nav, .jg-legend, .news-table th, .facts dt, footer, .figure figcaption,
 .pdf-btn, .more, .back-link, .year-heading { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -710,3 +710,9 @@ a.hcard:hover .card-title { color: var(--theme); }
 .pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 600; }
 .side-list { max-width: 46rem; }
 .fig-row { align-items: start; }
+
+/* back to the original Roboto weights */
+b, strong { font-weight: 500; }
+.post-title { font-weight: 400; }
+h2.section-title, .content h3, .year-heading, .side-title,
+.pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 500; }

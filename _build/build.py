@@ -29,15 +29,13 @@ SITE = {
 }
 
 ABOUT_HTML = """
-<p class="phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027</b>, and I finish my M.S. in May 2027. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
+<p class="phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027!</b> I finish my M.S. in May 2027. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
 
-<p>I work on machine learning for manufacturing, mostly in-situ process monitoring with multimodal data (audio, video, and machine logs). Lately that means <a href="projects/lpbf-acoustics/">sound</a>, and whether a microphone next to a machine can tell us what is happening in the build, layer by layer. I also work on visual defect inspection, and on federated models that still hold up when the data comes from different machines and labs.</p>
+<p>I work on machine learning for manufacturing, mostly in-situ process monitoring with audio, video, and machine logs. Lately I'm hooked on <a href="projects/lpbf-acoustics/">sound</a>, and whether a microphone next to a machine can tell what is happening in the build, layer by layer!</p>
 
-<p>I'm advised by <a href="https://directory.engr.wisc.edu/ie/faculty/qin_hantang">Prof. Hantang Qin</a>, and I've been a research assistant in his <a href="https://feap.wiscweb.wisc.edu/">Flexible Electronics &amp; Additive Printing (FEAP) Lab</a> since fall 2025, when I first came to Madison as a visiting student. In spring 2026 I did an independent study with <a href="https://directory.engr.wisc.edu/ie/faculty/liu_kaibo">Prof. Kaibo Liu</a> on federated learning for remaining-useful-life prediction. This past summer I was a research intern in Prof. Martin Jun's Laboratory for Advanced Multiscale Manufacturing (LAMM) at Purdue.</p>
+<p>I'm advised by <a href="https://directory.engr.wisc.edu/ie/faculty/qin_hantang">Prof. Hantang Qin</a> in the <a href="https://feap.wiscweb.wisc.edu/">FEAP Lab</a>. Before Madison I did my B.S. in Industrial Engineering at <a href="https://www.ajou.ac.kr/en/index.do">Ajou University</a> in Korea, first in my class, and this past summer I was at Purdue's LAMM.</p>
 
-<p>I did my B.S. in Industrial Engineering at <a href="https://www.ajou.ac.kr/en/index.do">Ajou University</a> in Suwon, South Korea, where I finished first in my class of 139. At Ajou I worked in Prof. Jooyeon Lee's New Industrial Convergence R&amp;D Lab on solar-panel telemetry and a microfluidic sweat sensor.</p>
-
-<p>I like to learn new stuff. So far that has meant inkjet printing, the sound of a laser powder bed fusion print, fisheye camera calibration, and an oral cancer screening app. Most of them end up in manufacturing. Outside the lab I build Lego, play violin, and keep a long list of movies and books to get through. In 2012 I sat in the front row of the violin section of the UCLA honor orchestra, and <a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">it was on TV</a>.</p>
+<p>I like to learn new stuff! Outside the lab I play violin (<a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">once on TV</a>), build Lego, and keep a long list of movies and books.</p>
 """
 
 # (date, html). Newest first.
@@ -675,7 +673,7 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23c5050c%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>JY</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
 <link rel="stylesheet" href="{p}assets/css/main.css?v={asset_version('assets/css/main.css')}">
