@@ -80,7 +80,7 @@ PUBS = [
         "year": "Submitted",
         "abbr": "NAMRC 55",
         "abbr_class": "soft",
-        "thumb": "assets/img/projects/defect_flow.jpg",
+        "thumb": "assets/img/projects/defect_classes.jpg",
         "title": "Deep Learning-Based Perforation Defect Detection and Classification for Automated Industrial Inspection: An Industry Case Study",
         "authors": ["Hasnaa Ouidadi", "Khawlah Alharbi", "Pengyu Zhang", "Joanne Yun", "Hantang Qin"],
         "venue": "<em>55th SME North American Manufacturing Research Conference (NAMRC 55)</em>",
@@ -177,7 +177,7 @@ RESEARCH = [
         "slug": "lpbf-acoustics",
         "title": "Listening to a Laser Powder Bed Fusion Print",
         "sub": "UW–Madison FEAP Lab · Sep 2026 – present",
-        "img": "assets/img/projects/lpbf_spectrogram.jpg",
+        "img": "assets/img/projects/lpbf_plate.jpg",
         "blurb": "Can a microphone tell how strong each printed part will be? Step one was splitting a 5-hour build recording into 209 layers automatically.",
         "tags": ["acoustics", "video", "signal processing", "LPBF"],
         "meta": "DOE FIRE project · Team lead, acoustic team",
@@ -210,12 +210,14 @@ RESEARCH = [
         "slug": "ded-acoustics",
         "title": "Acoustic Process Monitoring in Directed Energy Deposition",
         "sub": "Purdue LAMM · Summer 2026",
-        "img": "assets/img/projects/ded_spectrogram.jpg",
+        "img": "assets/img/projects/ded_machine.jpg",
         "blurb": "A 7–8.5 kHz burst that shows up only when the laser is on, found by syncing audio, video, and machine logs.",
         "tags": ["acoustics", "DED", "synchronization"],
         "meta": "Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · Research intern",
         "body": """
 <p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. So the first job was to work out which subsystem makes which sound.</p>
+
+<div class="figure"><img src="../../assets/img/projects/ded_machine.jpg" alt="DED deposition head inside the chamber"><figcaption>The deposition head, filmed through the chamber window during a run.</figcaption></div>
 
 <div class="figure"><img src="../../assets/img/projects/ded_spectrogram.jpg" alt="Spectrogram of a DED run against program time"><figcaption>Spectrogram of a DED run (0–8 kHz) against machine program time.</figcaption></div>
 
@@ -286,7 +288,7 @@ RESEARCH = [
         "slug": "perforation-defects",
         "title": "Perforation Defect Detection for Industrial Inspection",
         "sub": "UW–Madison FEAP Lab · 2025–2026",
-        "img": "assets/img/projects/defect_poster.jpg",
+        "img": "assets/img/projects/defect_classes.jpg",
         "blurb": "We labeled 900 of 25,000 images instead of all of them, and still placed 3rd of 33 teams.",
         "tags": ["object detection", "pseudo-labeling", "Faster R-CNN"],
         "meta": "Co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin",
@@ -304,7 +306,7 @@ RESEARCH = [
 <li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge, where we placed 3rd of 33 teams.</li>
 </ul>
 
-<div class="figure"><img src="../../assets/img/projects/defect_flow.jpg" alt="Adaptive thresholding pseudo-label flow"><figcaption>The pseudo-labeling flow: dual-stage detector, geometric filter, dot association, NMS, auto pseudo-label.</figcaption></div>
+<div class="figure"><img src="../../assets/img/projects/defect_classes.jpg" alt="Four perforation region classes"><figcaption>The four region classes: (a) non-defective, (b) missing, (c) touching, (d) out-of-bounds.</figcaption></div>
 """,
     },
 ]
