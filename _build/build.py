@@ -43,17 +43,25 @@ NEWS = [
     ("Nov 2026", 'Our perforation defect paper is under review at NAMRC 55, and an abstract on vision-language monitoring for micro- and nano-manufacturing was submitted to the IISE Annual Conference 2027. See <a href="publications/">publications</a>.'),
     ("Sep 2026", 'Leading the acoustic team on a DOE FIRE project, monitoring <a href="projects/lpbf-acoustics/">laser powder bed fusion builds with sound and video</a> to predict ductility and yield strength of each printed sample.'),
     ("Sep 2026", "Started my M.S. in Industrial &amp; Systems Engineering at UW–Madison, continuing in Prof. Hantang Qin's FEAP Lab. I'm also the reader and grader for ISyE 320 (Simulation and Probabilistic Modeling) this fall."),
+    ("Sep 2026", "Went to the Quantum World Congress in Washington, D.C. with our NSF I-Corps Quantum+X team."),
+    ("Aug 2026", "Presented our perforation defect detection work at UKC 2026, the US-Korea Conference on Science, Technology, and Entrepreneurship, in Orlando.",
+     [("ukc2026.jpg", "UKC 2026 in Orlando")]),
     ("Sep 2026", "Co-Technical Lead for NSF I-Corps Quantum+X, interviewing people in the quantum industry about how quantum technology could support an LLM for fusion research."),
-    ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at NAMRC 54 (MSEC 2026) and published in <i>Manufacturing Letters</i>.'),
+    ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at NAMRC 54 (MSEC 2026) and published in <i>Manufacturing Letters</i>.',
+     [("namrc2026.jpg", "Pengyu Zhang presenting our paper at NAMRC 54")]),
     ("Jun 2026", 'Our perforation defect detection work won 2nd Place at the IEOM Senior Capstone Design Competition in Milwaukee, after placing 3rd of 33 teams in the IISE QCRE Data Challenge.'),
     ("Jun 2026", 'Started a summer research internship at Purdue LAMM with Prof. Martin Jun, working on <a href="projects/ded-acoustics/">acoustic monitoring for directed energy deposition</a> and <a href="projects/svm-calibration/">surround-view camera calibration</a>. I also led Python labs for the KIAT Data Analytics Program.'),
     ("Jun 2026", "Co-Entrepreneurial Lead for NSF I-Corps BOOST, interviewing people in nuclear operations about how they manage knowledge."),
+    ("Mar 2026", "Went to the KSEA Midwest Regional Conference in Chicago."),
     ("Apr 2026", "Presented my research proposal on federated learning for bandwidth-constrained remaining-useful-life prediction, from an independent study with Prof. Kaibo Liu (Jan–May 2026)."),
     ("Apr 2026", '<a href="https://github.com/joannemiki57/IncidentCopilot">Incident Copilot</a> won 1st Place at the UW–Madison LikeLion Hackathon, and <a href="https://github.com/joannemiki57/Polaris">Polaris</a> was a finalist at the UW–Madison Cursor Hackathon.'),
     ("Apr 2026", "Presented OraQ, an AI oral cancer pre-screening app, with the LikeLion Data Science Team. I built the data pipeline and the backend."),
     ("Sep 2025", "Came to UW–Madison as a visiting student in Industrial &amp; Systems Engineering and joined Prof. Hantang Qin's FEAP Lab. Our team took 4th Place in the Plexus Challenge at the Engineering Makerthon."),
     ("May 2025", "Presented “Bicycle Lift Installation Optimization based on Spatial Information” at the Korean Society of Systems Engineering."),
-    ("Nov 2024", "Our microfluidic sweat-sensing patch won 2nd Place in the MOTIR field-based technical problem-solving project."),
+    ("Nov 2024", "Our microfluidic sweat-sensing patch won 2nd Place in the MOTIR field-based technical problem-solving project.",
+     [("motir_award.jpg", "Award ceremony for the 2024 field-based technical problem-solving project"), ("sweat_patch.jpg", "The microfluidic sweat patch")]),
+    ("May 2024", "Received the Department Chair's Award for top grades among first-year Industrial Engineering students at Ajou.",
+     [("dept_award.jpg", "Department Chair's Award, Ajou University")]),
 ]
 
 ME = ["J. Yun", "Junghyun Yun", "Joanne Yun"]
@@ -413,7 +421,6 @@ JOURNEY = [
 
 JOURNEY_LINKS = {
     "Violin, UCLA honor orchestra": ("Watch the video", "https://www.youtube.com/watch?v=-GKmjYU99sQ&t=1438s"),
-    "2nd Place, MOTIR field problem-solving project": ("Watch the video", "https://www.youtube.com/watch?v=9Ye599XDxEA&t=214s"),
     "3rd of 33, IISE QCRE Data Challenge": ("See the LinkedIn post", "https://www.linkedin.com/feed/update/urn:li:share:7450645378946846720/"),
     "Co-founded RTOS": ("Visit the website", "https://www.rltosim.com/"),
 }
@@ -701,9 +708,17 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 """
 
 
-def news_table(items):
-    rows = "\n".join(f"<tr><th>{d}</th><td>{t}</td></tr>" for d, t in items)
-    return f'<table class="news-table">{rows}</table>'
+def news_table(items, p=""):
+    rows = []
+    for it in items:
+        d, t = it[0], it[1]
+        photos = it[2] if len(it) > 2 else []
+        pics = ""
+        if photos:
+            pics = '<div class="gallery news-photos">' + "".join(
+                f'<img src="{p}assets/img/news/{f}" alt="{esc(alt)}" loading="lazy">' for f, alt in photos) + "</div>"
+        rows.append(f"<tr><th>{d}</th><td>{t}{pics}</td></tr>")
+    return f'<table class="news-table">{"".join(rows)}</table>'
 
 
 def authors_html(authors):
@@ -890,10 +905,15 @@ def build_projects():
 def build_news():
     p = "../"
     # Links inside news items are written relative to the site root.
-    items = [(d, t.replace('href="projects/', f'href="{p}projects/').replace('href="publications/', f'href="{p}publications/')) for d, t in NEWS]
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    def when(n):
+        m, y = n[0].split()
+        return (int(y), months.index(m))
+    news = sorted(NEWS, key=when, reverse=True)  # stable, so same-month items keep their order
+    items = [(n[0], n[1].replace('href="projects/', f'href="{p}projects/').replace('href="publications/', f'href="{p}publications/'), *n[2:]) for n in news]
     body = f"""
 <div class="post-header"><h1 class="post-title">News</h1></div>
-{news_table(items)}
+{news_table(items, p)}
 """
     write("news/index.html", page("News", "News", p, body, path="news/"))
 

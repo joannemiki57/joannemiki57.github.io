@@ -716,3 +716,8 @@ b, strong { font-weight: 500; }
 .post-title { font-weight: 400; }
 h2.section-title, .content h3, .year-heading, .side-title,
 .pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 500; }
+
+/* photos under a news item */
+.gallery.news-photos { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.gallery.news-photos img { aspect-ratio: auto; height: 150px; width: auto; max-width: none; flex: 0 0 auto; object-fit: cover; border-radius: 4px; border: 1px solid var(--divider); }
+@media (max-width: 640px) { .gallery.news-photos img { height: 110px; } }
