@@ -338,7 +338,7 @@ BUILDS = [
     {"title": "Virtual Aircraft Assembly", "icon": "fa-solid fa-plane", "sub": "Ajou University · 2025",
      "text": "A Unity environment for practicing jet-engine assembly and disassembly in 3D.",
      "tags": ["Unity", "C#"], "url": ""},
-    {"title": "Where to Put Bicycle Lifts", "icon": "fa-solid fa-map-location-dot", "sub": "Korean Society of Systems Engineering · 2025",
+    {"title": "Bicycle Lift Installation Optimization", "icon": "fa-solid fa-map-location-dot", "sub": "Korean Society of Systems Engineering · 2025",
      "text": "Optimizing where a city puts bicycle lifts on steep roads, with QGIS and public spatial data.",
      "tags": ["QGIS", "optimization"], "url": ""},
     {"title": "Trips", "img": "assets/img/projects/build_trips.jpg", "icon": "fa-solid fa-images", "sub": "Personal project · iOS",
