@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>projects | Joanne Yun</title>
+<title>Projects | Joanne Yun</title>
 <meta name="description" content="Joanne Yun: M.S. student in Industrial &amp; Systems Engineering at UW–Madison (May 2027) working on machine learning for manufacturing and acoustic process monitoring. Applying to Ph.D. programs for Fall 2027.">
 <meta name="author" content="Junghyun (Joanne) Yun">
-<meta property="og:title" content="projects | Joanne Yun">
+<meta property="og:title" content="Projects | Joanne Yun">
 <meta property="og:description" content="Joanne Yun: M.S. student in Industrial &amp; Systems Engineering at UW–Madison (May 2027) working on machine learning for manufacturing and acoustic process monitoring. Applying to Ph.D. programs for Fall 2027.">
 <link rel="canonical" href="https://joannemiki57.github.io/projects/">
 <meta property="og:type" content="website">
@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="../assets/css/main.css">
-<script src="../assets/js/main.js"></script>
+<link rel="stylesheet" href="../assets/css/main.css?v=2849fddd">
+<script src="../assets/js/main.js?v=1052202a"></script>
 </head>
 <body>
 <header class="navbar">
@@ -29,11 +29,11 @@
 <a class="navbar-brand" href="../"><span class="first">Joanne</span> Yun</a>
 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 <ul class="nav-links">
-<li><a href="../">about</a></li>
-<li><a href="../publications/">publications</a></li>
-<li><a href="../projects/" class="active">projects</a></li>
-<li><a href="../news/">news</a></li>
-<li><a href="../cv/">cv</a></li>
+<li><a href="../">About</a></li>
+<li><a href="../publications/">Publications</a></li>
+<li><a href="../projects/" class="active">Projects</a></li>
+<li><a href="../news/">News</a></li>
+<li><a href="../cv/">CV</a></li>
 <li><button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
 </ul>
 </div>
@@ -41,25 +41,24 @@
 <main class="container">
 
 <div class="post-header">
-<h1 class="post-title">projects</h1>
-<p class="post-description">Research first, then things I built for fun, for class, or in a hackathon.</p>
+<h1 class="post-title">Projects</h1>
 </div>
-<h2 class="section-title">research</h2>
+<h2 class="section-title">Research</h2>
 <div class="proj-list"><a class="hcard" href="lpbf-acoustics/">
 <div class="thumb" style="background-image:url('../assets/img/projects/lpbf_spectrogram.jpg')"></div>
 <div class="card-body">
 <h3 class="card-title">Listening to a Laser Powder Bed Fusion Print</h3>
 <p class="card-sub">UW–Madison FEAP Lab · Sep 2026 to present</p>
-<p class="card-text">Using chamber audio and video to predict the ductility and yield strength of every sample on an LPBF build plate. First step: cutting a 5-hour recording into 209 layers automatically.</p>
-<div class="card-tags"><span class="tag">acoustics</span><span class="tag">video</span><span class="tag">signal processing</span><span class="tag">LPBF</span></div>
+<p class="card-text">Predicting the ductility and yield strength of each sample on an LPBF build plate from chamber audio and video. The first step was cutting a 5-hour recording into 209 layers automatically.</p>
+<p class="card-tags">acoustics · video · signal processing · LPBF</p>
 </div></a>
 <a class="hcard" href="ded-acoustics/">
 <div class="thumb" style="background-image:url('../assets/img/projects/ded_spectrogram.jpg')"></div>
 <div class="card-body">
 <h3 class="card-title">Acoustic Process Monitoring in Directed Energy Deposition</h3>
 <p class="card-sub">Purdue LAMM · Summer 2026</p>
-<p class="card-text">Separating what the laser, the powder feed, and the motion system each sound like, and finding a 7–8.5 kHz transient that only appears when the laser switches on.</p>
-<div class="card-tags"><span class="tag">acoustics</span><span class="tag">DED</span><span class="tag">synchronization</span></div>
+<p class="card-text">Separating what the laser, the powder feed, and the motion system each sound like. A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.</p>
+<p class="card-tags">acoustics · DED · synchronization</p>
 </div></a>
 <a class="hcard" href="svm-calibration/">
 <div class="thumb" style="background-image:url('../assets/img/projects/calib_grid.jpg')"></div>
@@ -67,7 +66,7 @@
 <h3 class="card-title">Geometry-Based Surround-View Camera Calibration</h3>
 <p class="card-sub">Purdue LAMM · Summer 2026</p>
 <p class="card-text">Calibrating commercial-vehicle fisheye cameras without printed targets, using the vehicle's own body edge. Median roll error of 1.21–1.68° across 232 real camera views.</p>
-<div class="card-tags"><span class="tag">computer vision</span><span class="tag">calibration</span><span class="tag">OpenCV</span><span class="tag">C++</span></div>
+<p class="card-tags">computer vision · calibration · OpenCV · C++</p>
 </div></a>
 <a class="hcard" href="ehd-federated/">
 <div class="thumb" style="background-image:url('../assets/img/projects/ehd_fl.jpg')"></div>
@@ -75,97 +74,64 @@
 <h3 class="card-title">Federated Learning for EHD Inkjet Printing</h3>
 <p class="card-sub">UW–Madison FEAP Lab · 2025–2026 · Manufacturing Letters</p>
 <p class="card-text">Predicting printed line width across eight printing systems without pooling their data. A model that scores R² = 0.983 at home can go negative on someone else's printer.</p>
-<div class="card-tags"><span class="tag">federated learning</span><span class="tag">XGBoost</span><span class="tag">additive manufacturing</span></div>
+<p class="card-tags">federated learning · XGBoost · additive manufacturing</p>
 </div></a>
 <a class="hcard" href="perforation-defects/">
 <div class="thumb" style="background-image:url('../assets/img/projects/defect_poster.jpg')"></div>
 <div class="card-body">
 <h3 class="card-title">Perforation Defect Detection for Industrial Inspection</h3>
-<p class="card-sub">UW–Madison FEAP Lab · 2025–2026 · IEOM 2nd Place · QCRE 3rd of 33</p>
-<p class="card-text">Labeling 900 of 25,000 production images, generating pseudo-labels for the rest, and training a detector that finds 93.4% of defect regions.</p>
-<div class="card-tags"><span class="tag">object detection</span><span class="tag">pseudo-labeling</span><span class="tag">Faster R-CNN</span></div>
+<p class="card-sub">UW–Madison FEAP Lab · 2025–2026 · IEOM 2nd place · IISE QCRE Data Challenge 3rd of 33</p>
+<p class="card-text">Choosing 900 of 25,000 production images to label, pseudo-labeling the rest (93.4% of defect regions located), and training a Faster R-CNN detector.</p>
+<p class="card-tags">object detection · pseudo-labeling · Faster R-CNN</p>
 </div></a></div>
-<h2 class="section-title">builds &amp; side projects</h2>
-<div class="grid"><a class="vcard" href="https://www.rltosim.com/">
-<div class="icon-thumb"><i class="fa-solid fa-robot"></i></div>
-<div class="card-body">
-<h3 class="card-title">RTOS (Real to Sim)</h3>
-<p class="card-sub">Co-founder &amp; COO · startup · Oct 2026 to present</p>
-<p class="card-text">Simulates multi-vendor robot teams on a client's own factory floor before they buy. I built the industrial-engineering decision engine: time study, line balancing, human–robot allocation, and simulation-based screening that narrowed 1,219 robot-cell designs to 3.</p>
-<div class="card-tags"><span class="tag">CP-SAT</span><span class="tag">MILP</span><span class="tag">SimPy</span></div>
-</div></a><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-flask"></i></div>
-<div class="card-body">
-<h3 class="card-title">Enveda CASMI 2026</h3>
-<p class="card-sub">Kaggle · 5,300+ teams · Sep 2026 to present</p>
-<p class="card-text">Identifying molecules from MS/MS mass spectra. I built a spectrum-to-structure retrieval pipeline, owned the team's DreaMS branch, and audited the reproducibility of every external model we used.</p>
-<div class="card-tags"><span class="tag">LightGBM</span><span class="tag">ranking</span><span class="tag">PyTorch</span></div>
-</div></div><a class="vcard" href="https://github.com/joannemiki57/IncidentCopilot">
-<div class="img-thumb" style="background-image:url('../assets/img/projects/build_incident.jpg')"></div>
-<div class="card-body">
-<h3 class="card-title">Incident Copilot <i class="fa-brands fa-github" style="font-size:0.9rem"></i></h3>
-<p class="card-sub">1st Place · UW–Madison LikeLion Hackathon 2026</p>
-<p class="card-text">An incident-response console that walks raw logs through triage, root-cause hypotheses, evidence, and an action plan with human-in-the-loop gates. Built in a day by a team of three.</p>
-<div class="card-tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">SSE</span></div>
-</div></a><a class="vcard" href="https://github.com/joannemiki57/Polaris">
-<div class="img-thumb" style="background-image:url('../assets/img/projects/build_polaris.jpg')"></div>
-<div class="card-body">
-<h3 class="card-title">Polaris <i class="fa-brands fa-github" style="font-size:0.9rem"></i></h3>
-<p class="card-sub">Finalist · UW–Madison Cursor Hackathon 2026</p>
-<p class="card-text">Type a research question, get a knowledge graph grounded in real papers from OpenAlex, then expand nodes and chat with the papers.</p>
-<div class="card-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Gemini</span></div>
-</div></a><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-tooth"></i></div>
-<div class="card-body">
-<h3 class="card-title">OraQ</h3>
-<p class="card-sub">LikeLion Data Science Team · Spring 2026</p>
-<p class="card-text">Photograph the inside of your mouth and get an oral cancer risk estimate you can track over time. I owned data collection, preprocessing, and the whole backend.</p>
-<div class="card-tags"><span class="tag">backend</span><span class="tag">CNN</span><span class="tag">mobile</span></div>
-</div></div><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-microchip"></i></div>
-<div class="card-body">
-<h3 class="card-title">PCB Defect Detector</h3>
-<p class="card-sub">4th Prize · Plexus Challenge, UW–Madison Makerthon 2025</p>
-<p class="card-text">A Raspberry Pi board-inspection prototype. My idea: instead of collecting rare defect images, learn what each component looks like and flag parts that don't match.</p>
-<div class="card-tags"><span class="tag">Raspberry Pi</span><span class="tag">computer vision</span></div>
-</div></div><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-solar-panel"></i></div>
-<div class="card-body">
-<h3 class="card-title">Solar Panel Anomaly Detection</h3>
-<p class="card-sub">Ajou University · with Korea Midland Power &amp; Kernelog</p>
-<p class="card-text">API-based telemetry acquisition for a solar-panel digital twin, and an anomaly-detection model on top of it.</p>
-<div class="card-tags"><span class="tag">digital twin</span><span class="tag">anomaly detection</span></div>
-</div></div><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-droplet"></i></div>
-<div class="card-body">
-<h3 class="card-title">Microfluidic Sweat Patch</h3>
-<p class="card-sub">2nd Prize · Witeck project 2024 · team lead</p>
-<p class="card-text">A PDMS sweat-extraction patch with colorimetric pH sensing, plus an image-based algorithm that turns sensor color into a pH value.</p>
-<div class="card-tags"><span class="tag">microfluidics</span><span class="tag">image analysis</span></div>
-</div></div><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-plane"></i></div>
-<div class="card-body">
-<h3 class="card-title">Virtual Aircraft Assembly</h3>
-<p class="card-sub">Ajou University · 2025</p>
-<p class="card-text">A Unity environment for practicing jet-engine assembly and disassembly in 3D.</p>
-<div class="card-tags"><span class="tag">Unity</span><span class="tag">C#</span></div>
-</div></div><div class="vcard">
-<div class="icon-thumb"><i class="fa-solid fa-map-location-dot"></i></div>
-<div class="card-body">
-<h3 class="card-title">Bicycle Lift Siting</h3>
-<p class="card-sub">Korean Society of Systems Engineering · 2025</p>
-<p class="card-text">Where should a city put bicycle lifts on steep roads? An optimization using QGIS and public spatial data.</p>
-<div class="card-tags"><span class="tag">QGIS</span><span class="tag">optimization</span></div>
-</div></div><a class="vcard" href="https://github.com/joannemiki57/Trips">
-<div class="img-thumb" style="background-image:url('../assets/img/projects/build_trips.jpg')"></div>
-<div class="card-body">
-<h3 class="card-title">Trips <i class="fa-brands fa-github" style="font-size:0.9rem"></i></h3>
-<p class="card-sub">Personal project · iOS</p>
-<p class="card-text">A SwiftUI app that turns a trip's camera roll into a curated album once the trip is over.</p>
-<div class="card-tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span></div>
-</div></a></div>
+<h2 class="section-title">Other projects</h2>
+<ul class="side-list"><li class="side-item">
+<h3 class="side-title"><a href="https://www.rltosim.com/">RTOS (Real to Sim)</a></h3>
+<p class="side-sub">Co-founder &amp; COO · startup · Oct 2026 to present</p>
+<p class="side-text">Simulates multi-vendor robot teams on a client's own factory floor before they buy. I built the industrial-engineering decision engine, which narrowed 1,219 robot-cell designs to 3. <span class="side-tags">CP-SAT · MILP · SimPy</span></p>
+</li><li class="side-item">
+<h3 class="side-title">Enveda CASMI 2026</h3>
+<p class="side-sub">Kaggle · 5,300+ teams · Sep 2026 to present</p>
+<p class="side-text">Identifying molecules from MS/MS mass spectra. I built a spectrum-to-structure retrieval pipeline, owned the team's DreaMS branch, and audited the reproducibility of every external model we used. <span class="side-tags">LightGBM · ranking · PyTorch</span></p>
+</li><li class="side-item"><img class="side-thumb" src="../assets/img/projects/build_incident.jpg" alt="" loading="lazy">
+<h3 class="side-title"><a href="https://github.com/joannemiki57/IncidentCopilot">Incident Copilot</a></h3>
+<p class="side-sub">1st place · UW–Madison LikeLion Hackathon 2026</p>
+<p class="side-text">An incident-response console that takes raw logs to an action plan, with a person approving each step. Built in a day by a team of three. <span class="side-tags">Next.js · FastAPI · SSE</span></p>
+</li><li class="side-item"><img class="side-thumb" src="../assets/img/projects/build_polaris.jpg" alt="" loading="lazy">
+<h3 class="side-title"><a href="https://github.com/joannemiki57/Polaris">Polaris</a></h3>
+<p class="side-sub">Finalist · UW–Madison Cursor Hackathon 2026</p>
+<p class="side-text">Type a research question, get a knowledge graph grounded in real papers from OpenAlex, then expand nodes and chat with the papers. <span class="side-tags">React · TypeScript · Gemini</span></p>
+</li><li class="side-item">
+<h3 class="side-title">OraQ</h3>
+<p class="side-sub">LikeLion Data Science Team · Spring 2026</p>
+<p class="side-text">Photograph the inside of your mouth and get an oral cancer risk estimate you can track over time. I owned data collection, preprocessing, and the whole backend. <span class="side-tags">backend · CNN · mobile</span></p>
+</li><li class="side-item">
+<h3 class="side-title">PCB Defect Detector</h3>
+<p class="side-sub">4th place · Plexus Challenge, UW–Madison Engineering Makerthon 2025</p>
+<p class="side-text">A Raspberry Pi board-inspection prototype. My idea was to skip collecting rare defect images, learn what each component looks like, and flag parts that don't match. <span class="side-tags">Raspberry Pi · computer vision</span></p>
+</li><li class="side-item">
+<h3 class="side-title">Solar Panel Anomaly Detection</h3>
+<p class="side-sub">Ajou University · with Korea Midland Power &amp; Kernelog</p>
+<p class="side-text">API-based telemetry acquisition for a solar-panel digital twin, and an anomaly-detection model on top of it. <span class="side-tags">digital twin · anomaly detection</span></p>
+</li><li class="side-item">
+<h3 class="side-title">Microfluidic Sweat Patch</h3>
+<p class="side-sub">2nd place · MOTIR field-based problem-solving project 2024 · team lead</p>
+<p class="side-text">A PDMS sweat-extraction patch with colorimetric pH sensing, plus an image-based algorithm that turns sensor color into a pH value. <span class="side-tags">microfluidics · image analysis</span></p>
+</li><li class="side-item">
+<h3 class="side-title">Virtual Aircraft Assembly</h3>
+<p class="side-sub">Ajou University · 2025</p>
+<p class="side-text">A Unity environment for practicing jet-engine assembly and disassembly in 3D. <span class="side-tags">Unity · C#</span></p>
+</li><li class="side-item">
+<h3 class="side-title">Bicycle Lift Siting</h3>
+<p class="side-sub">Korean Society of Systems Engineering · 2025</p>
+<p class="side-text">Where should a city put bicycle lifts on steep roads? An optimization using QGIS and public spatial data. <span class="side-tags">QGIS · optimization</span></p>
+</li><li class="side-item"><img class="side-thumb" src="../assets/img/projects/build_trips.jpg" alt="" loading="lazy">
+<h3 class="side-title"><a href="https://github.com/joannemiki57/Trips">Trips</a></h3>
+<p class="side-sub">Personal project · iOS</p>
+<p class="side-text">A SwiftUI app that turns a trip's camera roll into a curated album once the trip is over. <span class="side-tags">Swift · SwiftUI</span></p>
+</li></ul>
 
 </main>
-<footer>© Copyright 2026 Junghyun (Joanne) Yun. Layout inspired by the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Last updated: November 18, 2026.</footer>
+<footer>© 2026 Junghyun (Joanne) Yun. Last updated November 18, 2026.</footer>
 </body>
 </html>

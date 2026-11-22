@@ -4,6 +4,7 @@
 Run from anywhere:  python3 _build/build.py
 Edit the CONTENT section, re-run, and commit the generated .html files.
 """
+import hashlib
 import html
 import json
 import os
@@ -28,34 +29,35 @@ SITE = {
 }
 
 ABOUT_HTML = """
-<p class="callout phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027.</b> I'll finish my M.S. at UW–Madison in May 2027. Research interests: multimodal data analysis, machine learning, in-situ process monitoring, and federated learning for manufacturing. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
+<p class="phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027.</b> I'll finish my M.S. at UW–Madison in May 2027. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
 
 <p>I'm a master's student in <a href="https://engineering.wisc.edu/department/industrial-systems-engineering/">Industrial &amp; Systems Engineering</a> at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>, advised by <a href="https://directory.engr.wisc.edu/ie/faculty/qin_hantang">Prof. Hantang Qin</a>. I've been a research assistant in his <a href="https://feap.wiscweb.wisc.edu/">Flexible Electronics &amp; Additive Printing (FEAP) Lab</a> since fall 2025, when I first came to Madison as a visiting student. In spring 2026 I also did an independent study with <a href="https://directory.engr.wisc.edu/ie/faculty/liu_kaibo">Prof. Kaibo Liu</a> on federated learning for remaining-useful-life prediction. This past summer I was a research intern in Prof. Martin Jun's Laboratory for Advanced Multiscale Manufacturing (LAMM) at Purdue University.</p>
 
 <p>I did my B.S. in Industrial Engineering at <a href="https://www.ajou.ac.kr/en/index.do">Ajou University</a> in Suwon, South Korea, where I finished first in my class of 139. At Ajou I worked in Prof. Jooyeon Lee's New Industrial Convergence R&amp;D Lab on solar-panel telemetry and a microfluidic sweat sensor.</p>
 
-<p>My research is machine learning for manufacturing: multimodal data analysis, in-situ process monitoring, and federated learning. Right now I'm most interested in <b>sound</b>: whether a microphone next to a machine can tell us what the process is actually doing, layer by layer. I also work on visual defect inspection and on models that still hold up when the data comes from different machines and labs.</p>
-<p>I like to learn new stuff, and my projects show it: inkjet printing, laser powder bed fusion audio, camera calibration, an oral cancer screening app. Manufacturing is where most of them meet. Outside the lab I play violin, build Lego, and keep a long list of movies and books to get through.</p>
+<p>I work on machine learning for manufacturing, mostly in-situ process monitoring with more than one kind of data. Lately that means <b>sound</b>. Can a microphone next to a machine tell us what is happening in the build, layer by layer? I also work on visual defect inspection, and on federated models that still hold up when the data comes from different machines and labs.</p>
 
-<p>Feel free to <a href="mailto:jyun45@wisc.edu">reach out</a> if you'd like to chat about any of this! Here is my <a href="cv/">CV</a>.</p>
+<p>I like to learn new stuff. So far that has meant inkjet printing, the sound of a laser powder bed fusion print, fisheye camera calibration, and an oral cancer screening app, and manufacturing is where most of them meet. Outside the lab I build Lego and keep a long list of movies and books to get through. I also play violin. In 2012 I sat in the front row of the violin section of the UCLA honor orchestra, and <a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">it was on TV</a>.</p>
+
+<p>Feel free to <a href="mailto:jyun45@wisc.edu">reach out</a> if you'd like to chat!</p>
 """
 
 # (date, html). Newest first.
 NEWS = [
-    ("Nov 2026", 'Our perforation defect paper is under review at <b>NAMRC 55</b>, and an abstract on vision-language monitoring for micro- and nano-manufacturing was submitted to the <b>IISE Annual Conference 2027</b>. See <a href="publications/">publications</a>.'),
-    ("Oct 2026", 'Leading the acoustic team on a DOE FIRE project, monitoring <a href="projects/lpbf-acoustics/">laser powder bed fusion builds with sound and video</a> to predict ductility and yield strength of each printed sample.'),
+    ("Nov 2026", 'Our perforation defect paper is under review at NAMRC 55, and an abstract on vision-language monitoring for micro- and nano-manufacturing was submitted to the IISE Annual Conference 2027. See <a href="publications/">publications</a>.'),
+    ("Sep 2026", 'Leading the acoustic team on a DOE FIRE project, monitoring <a href="projects/lpbf-acoustics/">laser powder bed fusion builds with sound and video</a> to predict ductility and yield strength of each printed sample.'),
     ("Sep 2026", "Started my M.S. in Industrial &amp; Systems Engineering at UW–Madison, continuing in Prof. Hantang Qin's FEAP Lab. I'm also the reader/grader for ISyE 320 (Simulation and Probabilistic Modeling) this fall."),
-    ("Sep 2026", "Co-Technical Lead for <b>NSF I-Corps Quantum+X</b>, interviewing people at Quantinuum, Microsoft Quantum, IonQ, and others about how quantum technology could support an LLM for fusion research."),
-    ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at <b>NAMRC 54</b> (MSEC 2026) and published in <i>Manufacturing Letters</i>.'),
-    ("Jun 2026", 'Our perforation defect detection work won <b>2nd Place</b> at the IEOM Senior Capstone Design Competition in Milwaukee, after placing <b>3rd of 33 teams</b> in the IISE QCRE Data Challenge.'),
+    ("Sep 2026", "Co-Technical Lead for NSF I-Corps Quantum+X, interviewing people at Quantinuum, Microsoft Quantum, IonQ, and others about how quantum technology could support an LLM for fusion research."),
+    ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at NAMRC 54 (MSEC 2026) and published in <i>Manufacturing Letters</i>.'),
+    ("Jun 2026", 'Our perforation defect detection work won 2nd Place at the IEOM Senior Capstone Design Competition in Milwaukee, after placing 3rd of 33 teams in the IISE QCRE Data Challenge.'),
     ("Jun 2026", 'Started a summer research internship at Purdue LAMM with Prof. Martin Jun, working on <a href="projects/ded-acoustics/">acoustic monitoring for directed energy deposition</a> and <a href="projects/svm-calibration/">surround-view camera calibration</a>. I also led Python labs for the KIAT Data Analytics Program.'),
-    ("Jun 2026", "Co-Entrepreneurial Lead for <b>NSF I-Corps BOOST</b>, interviewing people in nuclear operations about how they manage knowledge."),
+    ("Jun 2026", "Co-Entrepreneurial Lead for NSF I-Corps BOOST, interviewing people in nuclear operations about how they manage knowledge."),
     ("Apr 2026", "Presented my research proposal on federated learning for bandwidth-constrained remaining-useful-life prediction, from an independent study with Prof. Kaibo Liu (Jan–May 2026)."),
-    ("Apr 2026", '<a href="https://github.com/joannemiki57/IncidentCopilot">Incident Copilot</a> won <b>1st Place</b> at the UW–Madison LikeLion Hackathon, and <a href="https://github.com/joannemiki57/Polaris">Polaris</a> was a <b>finalist</b> at the UW–Madison Cursor Hackathon.'),
-    ("Apr 2026", "Presented <b>OraQ</b>, an AI oral cancer pre-screening app, with the LikeLion Data Science Team. I built the data pipeline and the backend."),
-    ("Sep 2025", "Came to UW–Madison as a visiting student in Industrial &amp; Systems Engineering and joined Prof. Hantang Qin's FEAP Lab. Our team took <b>4th Prize</b> in the Plexus Challenge at the Engineering Makerthon."),
+    ("Apr 2026", '<a href="https://github.com/joannemiki57/IncidentCopilot">Incident Copilot</a> won 1st Place at the UW–Madison LikeLion Hackathon, and <a href="https://github.com/joannemiki57/Polaris">Polaris</a> was a finalist at the UW–Madison Cursor Hackathon.'),
+    ("Apr 2026", "Presented OraQ, an AI oral cancer pre-screening app, with the LikeLion Data Science Team. I built the data pipeline and the backend."),
+    ("Sep 2025", "Came to UW–Madison as a visiting student in Industrial &amp; Systems Engineering and joined Prof. Hantang Qin's FEAP Lab. Our team took 4th place in the Plexus Challenge at the Engineering Makerthon."),
     ("May 2025", "Presented “Bicycle Lift Installation Optimization based on Spatial Information” at the Korean Society of Systems Engineering."),
-    ("Nov 2024", "Our microfluidic sweat-sensing patch won <b>2nd Prize</b> in the Witeck field-based technical problem-solving project."),
+    ("Nov 2024", "Our microfluidic sweat-sensing patch won 2nd place in the MOTIR field-based technical problem-solving project."),
 ]
 
 ME = ["J. Yun", "Junghyun Yun", "Joanne Yun"]
@@ -69,7 +71,7 @@ PUBS = [
         "thumb": "assets/img/projects/lpbf_spectrogram.jpg",
         "title": "Material-Aware Acoustic Monitoring for Density Prediction in Laser Powder Bed Fusion",
         "authors": ["Joanne Yun", "Hasnaa Ouidadi", "Z. D'Amico", "A. Wadhwa", "Hantang Qin"],
-        "venue": "In preparation",
+        "venue": "",
         "date": "",
         "award": "",
         "abstract": "",
@@ -85,7 +87,7 @@ PUBS = [
         "thumb": "assets/img/projects/defect_flow.jpg",
         "title": "Deep Learning-Based Perforation Defect Detection and Classification for Automated Industrial Inspection: An Industry Case Study",
         "authors": ["Hasnaa Ouidadi", "Khawlah Alharbi", "Pengyu Zhang", "Joanne Yun", "Hantang Qin"],
-        "venue": "Under review, <em>55th SME North American Manufacturing Research Conference (NAMRC 55)</em>",
+        "venue": "<em>55th SME North American Manufacturing Research Conference (NAMRC 55)</em>",
         "date": "2027",
         "award": "",
         "abstract": "",
@@ -180,21 +182,21 @@ RESEARCH = [
         "title": "Listening to a Laser Powder Bed Fusion Print",
         "sub": "UW–Madison FEAP Lab · Sep 2026 to present",
         "img": "assets/img/projects/lpbf_spectrogram.jpg",
-        "blurb": "Using chamber audio and video to predict the ductility and yield strength of every sample on an LPBF build plate. First step: cutting a 5-hour recording into 209 layers automatically.",
+        "blurb": "Predicting the ductility and yield strength of each sample on an LPBF build plate from chamber audio and video. The first step was cutting a 5-hour recording into 209 layers automatically.",
         "tags": ["acoustics", "video", "signal processing", "LPBF"],
-        "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · DOE FIRE project (MBSE TG3) · Team lead, acoustic team",
+        "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · DOE FIRE project · Team lead, acoustic team",
         "body": """
-<p>Laser powder bed fusion (LPBF) builds a metal part one thin layer at a time: a recoater blade spreads powder, the laser melts the cross-section, and the cycle repeats. A microphone and a camera in the build chamber record all of it. The goal of this project, part of a DOE FIRE effort on EUROFER97 steel, is to predict the <b>ductility and yield strength</b> of each printed sample from those recordings. Before any modeling, the audio has to be cut into layers and every sample on the plate has to be located, and on a multi-hour build both have to be automatic.</p>
+<p>In laser powder bed fusion (LPBF), a recoater spreads powder and a laser melts each layer, and a microphone and a camera in the chamber record all of it. For a DOE FIRE project on EUROFER97 steel, we want to predict the <b>ductility and yield strength</b> of each printed sample from those recordings. On a multi-hour build, cutting the audio into layers and locating every sample both have to be automatic before any modeling starts.</p>
 
 <div class="figure"><img src="../../assets/img/projects/lpbf_spectrogram.jpg" alt="Spectrogram of LPBF chamber audio for one layer"><figcaption>Chamber microphone spectrogram for a single layer, after cleaning.</figcaption></div>
 
 <h3>What I built</h3>
 <ul>
-<li><b>Layer segmentation from audio.</b> Acoustic equalization plus normalized cross-correlation (NCC) template matching on the recoater sound found <b>209 layers</b> in a 5-hour build. Earlier RMS and watchdog approaches produced 415 to 3,039 false layer boundaries on the same recording.</li>
-<li><b>Laser-off detection from video.</b> Keyframe sampling with Otsu-derived brightness thresholds recovers <b>95 laser-off intervals</b> from about 620,000 frames in roughly 2.5 minutes on a laptop, an independent check on the audio timeline.</li>
-<li><b>Part map.</b> A homography-based map that recovers <b>331 of 353</b> build-plate sample positions in chamber-camera frames (median error 1.05 px across 16 frames), so each sound can be tied to the sample being printed.</li>
-<li><b>Audio–video sync tool.</b> Packaged the synchronization into a tool and used it to split the build audio into part-level clips for <b>151 samples</b>.</li>
-<li><b>First acoustic baselines.</b> Acoustic features recover laser power at R² 0.96–0.97. A two-stage acoustic → process → density model reaches <b>R² 0.63</b>, against 0.33 for acoustic features alone.</li>
+<li>Found all 209 layers in a 5-hour build by template matching on the recoater sound, after acoustic equalization. Earlier RMS and watchdog methods produced 415 to 3,039 false layer boundaries on the same recording.</li>
+<li>Built a laser-off detector for the chamber video that finds 95 laser-off intervals in about 620,000 frames, in roughly 2.5 minutes on a laptop. It gives an independent check on the audio timeline.</li>
+<li>Mapped the build plate with a homography so each sound can be tied to the sample being printed. It recovers 331 of the 353 sample positions in the camera frames.</li>
+<li>Packaged the audio and video sync into a tool, and used it to cut the build audio into clips for 151 samples.</li>
+<li>Ran the first baselines. Acoustic features recover laser power at R² 0.96–0.97. For density, going from sound to process parameters and then to density reaches R² 0.63, against 0.33 from sound alone.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/lpbf_template.jpg" alt="Equalized spectrogram of the recoater template"><figcaption>The recoater pass has a clear acoustic signature, which becomes a template for matching.</figcaption></div>
@@ -212,20 +214,20 @@ RESEARCH = [
         "title": "Acoustic Process Monitoring in Directed Energy Deposition",
         "sub": "Purdue LAMM · Summer 2026",
         "img": "assets/img/projects/ded_spectrogram.jpg",
-        "blurb": "Separating what the laser, the powder feed, and the motion system each sound like, and finding a 7–8.5 kHz transient that only appears when the laser switches on.",
+        "blurb": "Separating what the laser, the powder feed, and the motion system each sound like. A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.",
         "tags": ["acoustics", "DED", "synchronization"],
         "meta": "Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · Research intern",
         "body": """
-<p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. To find a sound that actually belongs to the process, you need to know which subsystem is making which sound.</p>
+<p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. So the first job was to work out which subsystem makes which sound.</p>
 
 <div class="figure"><img src="../../assets/img/projects/ded_spectrogram.jpg" alt="Spectrogram of a DED run against program time"><figcaption>Spectrogram of a DED run (0–8 kHz) against machine program time.</figcaption></div>
 
 <h3>What I did</h3>
 <ul>
 <li>Analyzed a six-run isolation experiment in which powder feed, stage motion, and laser were switched on independently.</li>
-<li>Synchronized audio, video, and machine logs by regressing the panel O<sub>2</sub> readings against the log, with a <b>0.17 s</b> residual. This corrected an earlier manual offset estimate by 3.4 s.</li>
+<li>Synchronized audio, video, and machine logs by regressing the panel O<sub>2</sub> readings against the log, with a 0.17 s residual. This corrected an earlier manual offset estimate by 3.4 s.</li>
 <li>Mapped G-code operations to machine-log timestamps and segmented the audio into contour, infill, traverse, and layer transition, so laser-on and laser-off runs of the same operation could be compared directly.</li>
-<li>Showed that the laser cannot be detected from band energy alone (under 0.4 dB difference). Event-related averaging over 45 laser-on edges then recovered a <b>7–8.5 kHz burst</b> at about 6σ that is absent from the laser-off control, a candidate process signature for further study.</li>
+<li>Showed that the laser cannot be detected from band energy alone (under 0.4 dB difference). Averaging over 45 laser-on edges then recovered a <b>7–8.5 kHz burst</b> at about 6σ that is absent from the laser-off control. It may be a signature of the laser itself.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/ded_timefreq.jpg" alt="Waveform and spectrogram of a synchronized run"><figcaption>Waveform and spectrogram of one synchronized run.</figcaption></div>
@@ -240,13 +242,13 @@ RESEARCH = [
         "tags": ["computer vision", "calibration", "OpenCV", "C++"],
         "meta": "Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · with Miratek and Hyundai Translead",
         "body": """
-<p>Surround-view systems stitch four fisheye cameras into a single bird's-eye view. If one camera is slightly rotated, the seams tear. Factory calibration uses printed targets; the goal here was to calibrate without them, so a truck or bus can keep itself calibrated after it leaves the factory.</p>
+<p>Surround-view systems stitch four fisheye cameras into a single bird's-eye view. If one camera is slightly rotated, the seams tear. Factory calibration uses printed targets. The goal here was to calibrate without them, so a truck or bus can keep itself calibrated after it leaves the factory.</p>
 
 <div class="figure"><img src="../../assets/img/projects/calib_grid.jpg" alt="Four fisheye views with projected ground grids"><figcaption>Projected ground grids on all four fisheye cameras, used to check the extrinsics.</figcaption></div>
 
 <h3>What I did</h3>
 <ul>
-<li>Proposed a target-free extrinsic calibration method that uses the <b>vehicle body boundary</b> as a geometric constraint, estimating roll and then yaw with gradient-based boundary detection and Huber-loss optimization.</li>
+<li>Proposed a target-free extrinsic calibration method that uses the vehicle body boundary as a geometric constraint, estimating roll and then yaw with gradient-based boundary detection and Huber-loss optimization.</li>
 <li>Reached a <b>median roll error of 1.21–1.68°</b> across 232 camera views from 58 real bus images, and cut the worst-case error from 26.8° to 19.2° compared with the existing method, measured in a C++/OpenCV evaluation harness.</li>
 <li>Traced about half of the remaining error to a per-camera systematic bias, and found a simulator update that had silently corrupted the ground truth for 56 of 58 sessions.</li>
 </ul>
@@ -270,13 +272,13 @@ RESEARCH = [
 
 <div class="fig-row">
 <div class="figure"><img src="../../assets/img/projects/ehd_setup.jpg" alt="EHD printing setup schematic"><figcaption>EHD printing setup and how frequency changes line width.</figcaption></div>
-<div class="figure"><img src="../../assets/img/projects/ehd_fl.jpg" alt="Federated learning server and clients diagram"><figcaption>Each printing system is a client; only model parameters go to the server.</figcaption></div>
+<div class="figure"><img src="../../assets/img/projects/ehd_fl.jpg" alt="Federated learning server and clients diagram"><figcaption>Each printing system is a client, and only model parameters go to the server.</figcaption></div>
 </div>
 
 <h3>My part</h3>
 <ul>
-<li>Built individual XGBoost regressors and data-processing pipelines for <b>8 printing-system clients</b> in a study reporting 1,185 experimental runs. These are the baseline the federated framework is compared against.</li>
-<li>Showed that a strong within-client model (<b>R² = 0.983</b>) gave <b>negative R²</b> on four of the eight clients when transferred. That cross-system failure is the motivation for the federated comparison.</li>
+<li>Built the per-client XGBoost baselines for 8 printing systems (1,185 runs), the models the federated framework is compared against.</li>
+<li>Showed that the best single-client model (R² 0.983 on its own data) went <b>negative</b> on four of the eight clients.</li>
 <li>Traced the failure to non-IID client data (different substrates, printers, operators, and available features) and built the pandas ETL pipeline that made the client datasets comparable.</li>
 </ul>
 
@@ -286,9 +288,9 @@ RESEARCH = [
     {
         "slug": "perforation-defects",
         "title": "Perforation Defect Detection for Industrial Inspection",
-        "sub": "UW–Madison FEAP Lab · 2025–2026 · IEOM 2nd Place · QCRE 3rd of 33",
+        "sub": "UW–Madison FEAP Lab · 2025–2026 · IEOM 2nd place · IISE QCRE Data Challenge 3rd of 33",
         "img": "assets/img/projects/defect_poster.jpg",
-        "blurb": "Labeling 900 of 25,000 production images, generating pseudo-labels for the rest, and training a detector that finds 93.4% of defect regions.",
+        "blurb": "Choosing 900 of 25,000 production images to label, pseudo-labeling the rest (93.4% of defect regions located), and training a Faster R-CNN detector.",
         "tags": ["object detection", "pseudo-labeling", "Faster R-CNN"],
         "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin",
         "body": """
@@ -298,18 +300,16 @@ RESEARCH = [
 
 <h3>What I did</h3>
 <ul>
-<li>Co-led the defect-inspection research and designed an annotation strategy of roughly <b>900 images</b> (informative plus random samples) out of 25,000.</li>
+<li>Designed the sampling strategy that picked roughly 900 images (informative plus random) out of 25,000 for labeling.</li>
 <li>Co-wrote the sampling and pseudo-labeling methods for the manuscript, and evaluated the adaptive-thresholding pseudo-labeler with component ablations and a six-parameter sensitivity analysis.</li>
-<li>Under a center-based localization metric, the pipeline located <b>93.4% of 852 regions</b> across 213 images with 18 false boxes, and stayed at 92–95% across every sensitivity setting.</li>
+<li>Under a center-based localization metric, the pseudo-labeler located <b>93.4% of 852 regions</b> across 213 images with 18 false boxes, and stayed at 92–95% across every sensitivity setting.</li>
 <li>Designed that center-based metric after finding that over-padded ground-truth boxes made IoU@0.5 penalize detections that were actually correct.</li>
-<li>Trained a Faster R-CNN detector (<b>AP50 96.8%</b>) for the QCRE Data Challenge, then rebuilt the lost pipeline in Detectron2 and reproduced it at <b>AP 85.0 / AP50 97.6</b> on 178 validation images.</li>
+<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge, then reproduced it in Detectron2 (AP 85.0, AP50 97.6 on 178 validation images).</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/defect_flow.jpg" alt="Adaptive thresholding pseudo-label flow"><figcaption>The pseudo-labeling flow: dual-stage detector, geometric filter, dot association, NMS, auto pseudo-label.</figcaption></div>
 
 <div class="figure" style="max-width:520px;margin-left:auto;margin-right:auto"><img src="../../assets/img/projects/defect_f1.jpg" alt="Active learning accuracy gain chart"><figcaption>A second round of training with active-learning curation raised classifier micro-F1 (from the poster).</figcaption></div>
-
-<div class="callout">Recognition: <b>3rd of 33 teams</b>, IISE QCRE Data Challenge 2026 · <b>2nd Place</b>, IEOM Senior Capstone Design Competition 2026</div>
 """,
     },
 ]
@@ -317,13 +317,13 @@ RESEARCH = [
 # Smaller projects: grid cards, no page of their own.
 BUILDS = [
     {"title": "RTOS (Real to Sim)", "icon": "fa-solid fa-robot", "sub": "Co-founder &amp; COO · startup · Oct 2026 to present",
-     "text": "Simulates multi-vendor robot teams on a client's own factory floor before they buy. I built the industrial-engineering decision engine: time study, line balancing, human–robot allocation, and simulation-based screening that narrowed 1,219 robot-cell designs to 3.",
+     "text": "Simulates multi-vendor robot teams on a client's own factory floor before they buy. I built the industrial-engineering decision engine, which narrowed 1,219 robot-cell designs to 3.",
      "tags": ["CP-SAT", "MILP", "SimPy"], "url": "https://www.rltosim.com/"},
     {"title": "Enveda CASMI 2026", "icon": "fa-solid fa-flask", "sub": "Kaggle · 5,300+ teams · Sep 2026 to present",
      "text": "Identifying molecules from MS/MS mass spectra. I built a spectrum-to-structure retrieval pipeline, owned the team's DreaMS branch, and audited the reproducibility of every external model we used.",
      "tags": ["LightGBM", "ranking", "PyTorch"], "url": ""},
-    {"title": "Incident Copilot", "img": "assets/img/projects/build_incident.jpg", "icon": "fa-solid fa-life-ring", "sub": "1st Place · UW–Madison LikeLion Hackathon 2026",
-     "text": "An incident-response console that walks raw logs through triage, root-cause hypotheses, evidence, and an action plan with human-in-the-loop gates. Built in a day by a team of three.",
+    {"title": "Incident Copilot", "img": "assets/img/projects/build_incident.jpg", "icon": "fa-solid fa-life-ring", "sub": "1st place · UW–Madison LikeLion Hackathon 2026",
+     "text": "An incident-response console that takes raw logs to an action plan, with a person approving each step. Built in a day by a team of three.",
      "tags": ["Next.js", "FastAPI", "SSE"], "url": "https://github.com/joannemiki57/IncidentCopilot"},
     {"title": "Polaris", "img": "assets/img/projects/build_polaris.jpg", "icon": "fa-solid fa-diagram-project", "sub": "Finalist · UW–Madison Cursor Hackathon 2026",
      "text": "Type a research question, get a knowledge graph grounded in real papers from OpenAlex, then expand nodes and chat with the papers.",
@@ -331,13 +331,13 @@ BUILDS = [
     {"title": "OraQ", "icon": "fa-solid fa-tooth", "sub": "LikeLion Data Science Team · Spring 2026",
      "text": "Photograph the inside of your mouth and get an oral cancer risk estimate you can track over time. I owned data collection, preprocessing, and the whole backend.",
      "tags": ["backend", "CNN", "mobile"], "url": ""},
-    {"title": "PCB Defect Detector", "icon": "fa-solid fa-microchip", "sub": "4th Prize · Plexus Challenge, UW–Madison Makerthon 2025",
-     "text": "A Raspberry Pi board-inspection prototype. My idea: instead of collecting rare defect images, learn what each component looks like and flag parts that don't match.",
+    {"title": "PCB Defect Detector", "icon": "fa-solid fa-microchip", "sub": "4th place · Plexus Challenge, UW–Madison Engineering Makerthon 2025",
+     "text": "A Raspberry Pi board-inspection prototype. My idea was to skip collecting rare defect images, learn what each component looks like, and flag parts that don't match.",
      "tags": ["Raspberry Pi", "computer vision"], "url": ""},
     {"title": "Solar Panel Anomaly Detection", "icon": "fa-solid fa-solar-panel", "sub": "Ajou University · with Korea Midland Power &amp; Kernelog",
      "text": "API-based telemetry acquisition for a solar-panel digital twin, and an anomaly-detection model on top of it.",
      "tags": ["digital twin", "anomaly detection"], "url": ""},
-    {"title": "Microfluidic Sweat Patch", "icon": "fa-solid fa-droplet", "sub": "2nd Prize · Witeck project 2024 · team lead",
+    {"title": "Microfluidic Sweat Patch", "icon": "fa-solid fa-droplet", "sub": "2nd place · MOTIR field-based problem-solving project 2024 · team lead",
      "text": "A PDMS sweat-extraction patch with colorimetric pH sensing, plus an image-based algorithm that turns sensor color into a pH value.",
      "tags": ["microfluidics", "image analysis"], "url": ""},
     {"title": "Virtual Aircraft Assembly", "icon": "fa-solid fa-plane", "sub": "Ajou University · 2025",
@@ -391,13 +391,13 @@ JOURNEY = [
     (2026.25, 'm', 'Apr 2026', 'Madison, WI', '1st Place, UW–Madison LikeLion Hackathon',
      'Our team built Incident Copilot, an AI incident-response tool, in one day.', 3.29),
     (2026.35, 'm', 'May 2026', 'Madison, WI', '3rd of 33, IISE QCRE Data Challenge',
-     'Our defect detection model reached AP50 96.8, and my rebuilt pipeline later reached 97.6.', 3.75),
+     'Our defect detection model reached AP50 96.8.', 3.75),
     (2026.42, 'm', 'Jun 2026', 'Milwaukee, WI', 'First papers at NAMRC 54 and IEOM',
      'We also won 2nd place at the IEOM capstone competition.', 4.28),
     (2026.45, 'm', 'Jun 2026', 'West Lafayette, IN', 'Research internship at Purdue',
      'I started a summer research internship at Purdue with Prof. Martin Jun.', 4.62),
     (2026.5, 't', 'Summer 2026', 'West Lafayette, IN', 'Laser invisible in band energy',
-     'I found a 7–8.5 kHz signal that appears only when the laser turns on.', 4.25),
+     'I found a 7–8.5 kHz burst that shows up when the laser turns on and not in the laser-off run.', 4.25),
     (2026.6, 'm', 'Aug 2026', 'Madison, WI', 'B.S., ranked 1st of 139',
      '', 5.56),
     (2026.68, 'm', 'Sep 2026', 'Madison, WI', 'Started M.S. and led the FIRE acoustic team',
@@ -528,15 +528,15 @@ COURSEWORK = [
 SKILLS = [
     ("Languages", ["Python", "C++", "R", "MATLAB", "C#"]),
     ("ML &amp; vision", ["PyTorch", "TensorFlow", "Detectron2", "OpenCV", "scikit-learn", "XGBoost", "LightGBM", "LoRA", "Faster R-CNN", "YOLO"]),
-    ("Signal processing", ["FFT", "STFT / spectrograms", "acoustic equalization", "template matching"]),
-    ("Optimization", ["MILP / CP-SAT", "Pareto / SMAA", "discrete-event simulation"]),
+    ("Signal processing", ["FFT", "STFT spectrograms", "acoustic equalization", "template matching"]),
+    ("Optimization", ["MILP", "CP-SAT", "SMAA", "discrete-event simulation"]),
     ("Tools", ["pandas", "Git", "CMake", "FastAPI", "QGIS", "Unity"]),
 ]
 
 # Keep in sync with the PDF CV.
 CV_SECTIONS = [
     ("Research Interests", [
-        ("Multimodal data analysis, machine learning, in-situ process monitoring, federated learning", "", "", []),
+        ("", "", "Multimodal data analysis, machine learning, in-situ process monitoring, federated learning", []),
     ]),
     ("Education", [
         ("University of Wisconsin–Madison", "Sep 2026 – May 2027 (expected)", "M.S., Industrial &amp; Systems Engineering · Advisor: Prof. Hantang Qin · GPA 3.91/4.0 · Visiting International Student, Industrial &amp; Systems Engineering, Sep 2025 – May 2026", []),
@@ -581,27 +581,27 @@ CV_SECTIONS = [
         ("3rd of 33 teams, IISE QCRE Data Challenge", "May 2026", "", []),
         ("Merit Scholarship, UW–Madison ISyE", "Sep 2025 – May 2026", "", []),
         ("1st Place, UW–Madison LikeLion Hackathon (Incident Copilot)", "Apr 2026", "", []),
-        ("Finalist, Cursor Hackathon (Polaris)", "Apr 2026", "", []),
-        ("4th Place, UW–Madison College of Engineering Makerthon", "Sep 2025", "", []),
+        ("Finalist, UW–Madison Cursor Hackathon (Polaris)", "Apr 2026", "", []),
+        ("4th Place, Plexus Challenge, UW–Madison College of Engineering Makerthon", "Sep 2025", "", []),
         ("Ajou University scholarships (about $20,000 total)", "Mar 2023 – Sep 2025", "", []),
         ("2nd Place, Field-based Technical Problem Solving Project (MOTIR, South Korea)", "Nov 2024", "", []),
         ("3rd Place, Seongnam City Public Data Analysis Idea Contest", "Jul 2024", "", []),
         ("Guwon Scholarship, South Korea (top 4%)", "Sep 2023 – Jul 2024", "", []),
         ("1st Place, 10th Ajou Hidden Champion Contest", "Aug 2023", "", []),
     ]),
-    ("Entrepreneurship", [
-        ("Co-Founder &amp; COO, RTOS (Real to Sim)", "Oct 2026 – present", "Robotics-deployment startup. Built the industrial-engineering decision engine (time study, AHP/TOPSIS, CP-SAT line balancing, human–robot allocation MILP, SimPy DES and SMAA-2 screening) that narrowed 1,219 robot-cell designs to 3 options in 42 s", []),
-        ("Co-Technical Lead, NSF I-Corps Quantum+X", "Sep – Oct 2026", "Interviews with quantum-industry leaders on how quantum technology could support a RAG-based LLM for fusion research", []),
-        ("Co-Entrepreneurial Lead, NSF I-Corps BOOST, Great Lakes Regional Hub", "Jun – Aug 2026", "Customer discovery with nuclear-industry practitioners on how operational knowledge is captured and passed on. 50+ interviews across the two programs.", []),
-    ]),
     ("Teaching", [
         ("Reader/Grader, ISyE 320: Simulation and Probabilistic Modeling", "Sep 2026 – present", "UW–Madison · Prof. Qiaomin Xie · sole grader for 80+ students", []),
         ("Teaching Assistant, KIAT Data Analytics Program", "Jun – Aug 2026", "Purdue · Prof. Martin Jun · Python labs for 90+ students across 20 sessions", []),
         ("Teaching Assistant, Future Industrial Revolution and Technology Start-Up", "Jul 2025", "Ajou University · Prof. Jinam Wang · final presentation event for 50+ students", []),
     ]),
+    ("Entrepreneurship", [
+        ("Co-Founder &amp; COO, RTOS (Real to Sim)", "Oct 2026 – present", "Robotics-deployment startup. Built the industrial-engineering decision engine (time study, line balancing, human–robot allocation, simulation screening) that narrowed 1,219 robot-cell designs to 3 options in 42 s", []),
+        ("Co-Technical Lead, NSF I-Corps Quantum+X", "Sep – Oct 2026", "Interviews with quantum-industry leaders on how quantum technology could support a RAG-based LLM for fusion research", []),
+        ("Co-Entrepreneurial Lead, NSF I-Corps BOOST, Great Lakes Regional Hub", "Jun – Aug 2026", "Customer discovery with nuclear-industry practitioners on how operational knowledge is captured and passed on. 50+ interviews across the two programs.", []),
+    ]),
     ("Projects", [
         ("Enveda CASMI 2026 (Kaggle), molecule ID from mass spectra", "Sep 2026 – present", "MS/MS-to-structure retrieval pipeline; owned the team's DreaMS branch · 5,300+ teams", []),
-        ("Polaris: MindGraph · Finalist, Cursor Hackathon", "Mar – Apr 2026", "Literature-grounded knowledge graphs from OpenAlex retrieval and Gemini extraction", []),
+        ("Polaris · Finalist, UW–Madison Cursor Hackathon", "Mar – Apr 2026", "Literature-grounded knowledge graphs from OpenAlex retrieval and Gemini extraction", []),
         ("Incident Copilot · 1st Place, UW–Madison LikeLion Hackathon", "Apr 2026", "AI incident-response console with human-in-the-loop safety gates, built in one day", []),
         ("OraQ: AI-Based Oral Cancer Screening", "Jan – Apr 2026", "Oral-image dataset and the full FastAPI backend for a mobile screening service", []),
         ("Raspberry Pi PCB Defect Detector · 4th Place, Plexus Challenge", "Sep 2025", "Component-reference matching for missing or misplaced parts", []),
@@ -616,7 +616,7 @@ CV_SECTIONS = [
         ("Programming", "", "Python, R, C++, MATLAB, C#", []),
         ("Frameworks", "", "PyTorch, TensorFlow, Detectron2, OpenCV, scikit-learn, pandas, Matplotlib", []),
         ("Machine learning", "", "CNNs (YOLO, Faster R-CNN), RNN/LSTM/GRU, encoder–decoder models, LoRA, XGBoost, LightGBM", []),
-        ("Optimization", "", "MILP / CP-SAT (OR-Tools), Pareto/SMAA, discrete-event simulation (SimPy, Arena)", []),
+        ("Optimization", "", "MILP and CP-SAT (OR-Tools), SMAA, discrete-event simulation (SimPy, Arena)", []),
         ("Signal processing", "", "FFT, STFT and spectrograms, acoustic equalization, template matching (NCC)", []),
         ("Tools", "", "Git, CMake, FastAPI, QGIS, Unity", []),
     ]),
@@ -626,7 +626,13 @@ CV_SECTIONS = [
 # TEMPLATES
 # =====================================================================
 
-NAV = [("about", ""), ("publications", "publications/"), ("projects", "projects/"), ("news", "news/"), ("cv", "cv/")]
+NAV = [("About", ""), ("Publications", "publications/"), ("Projects", "projects/"), ("News", "news/"), ("CV", "cv/")]
+
+
+def asset_version(rel):
+    """Short content hash, so browsers fetch the new file after each change."""
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 def esc(s):
@@ -648,10 +654,10 @@ def page(title, active, p, body, description="", path="", head_extra=""):
     nav = "\n".join(
         f'<li><a href="{p}{href}"{act if name == active else ""}>{name}</a></li>' for name, href in NAV
     )
-    left = social(p) if active == "about" else (
+    left = social(p) if active == "About" else (
         f'<a class="navbar-brand" href="{p}"><span class="first">{SITE["first"]}</span> {SITE["last"]}</a>'
     )
-    full_title = f"{SITE['first']} {SITE['last']}" if active == "about" else f"{title} | {SITE['first']} {SITE['last']}"
+    full_title = f"{SITE['first']} {SITE['last']}" if active == "About" else f"{title} | {SITE['first']} {SITE['last']}"
     desc = description or "Joanne Yun: M.S. student in Industrial & Systems Engineering at UW–Madison (May 2027) working on machine learning for manufacturing and acoustic process monitoring. Applying to Ph.D. programs for Fall 2027."
     return f"""<!doctype html>
 <html lang="en">
@@ -675,8 +681,8 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="{p}assets/css/main.css">
-<script src="{p}assets/js/main.js"></script>
+<link rel="stylesheet" href="{p}assets/css/main.css?v={asset_version('assets/css/main.css')}">
+<script src="{p}assets/js/main.js?v={asset_version('assets/js/main.js')}"></script>
 </head>
 <body>
 <header class="navbar">
@@ -692,7 +698,7 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 <main class="container">
 {body}
 </main>
-<footer>© Copyright 2026 {esc(SITE['full'])}. Layout inspired by the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Last updated: {SITE['updated']}.</footer>
+<footer>© 2026 {esc(SITE['full'])}. Last updated {SITE['updated']}.</footer>
 </body>
 </html>
 """
@@ -723,17 +729,17 @@ def pub_item(pub, p):
         links.append(f'<a href="{h}">{label}</a>')
     if pub["bibtex"]:
         links.append(f'<button data-toggle="bib-{pub["key"]}">Bib</button>')
-    thumb = f'<img class="pub-thumb" src="{p}{pub["thumb"]}" alt="" loading="lazy">' if pub.get("thumb") else ""
-    award = f'<div class="award"><i class="fa-solid fa-trophy"></i> {pub["award"]}</div>' if pub["award"] else ""
-    date = f", {pub['date']}" if pub["date"] and pub["date"] not in pub["venue"] else ""
+    thumb = ""
+    award = f'<div class="award">{pub["award"]}</div>' if pub["award"] else ""
+    date = (f", {pub['date']}" if pub["venue"] else pub["date"]) if pub["date"] and pub["date"] not in pub["venue"] else ""
     abs_div = f'<div class="abstract" id="abs-{pub["key"]}">{esc(pub["abstract"])}</div>' if pub["abstract"] else ""
     bib_div = f'<div class="bibtex" id="bib-{pub["key"]}"><pre>{esc(pub["bibtex"])}</pre></div>' if pub["bibtex"] else ""
     return f"""<li><div class="pub">
-<div class="abbr-col"><span class="abbr {pub.get('abbr_class', '')}">{pub['abbr']}</span>{thumb}</div>
+<div class="abbr-col"><span class="abbr">{pub['abbr']}</span></div>
 <div class="body">
 <div class="title">{pub['title']}</div>
 <div class="author">{authors_html(pub['authors'])}</div>
-<div class="periodical">{pub['venue']}{date}</div>
+{f'<div class="periodical">{pub["venue"]}{date}</div>' if pub['venue'] or date else ''}
 {award}
 <div class="links">{''.join(links)}</div>
 {abs_div}{bib_div}
@@ -741,11 +747,8 @@ def pub_item(pub, p):
 
 
 def skills_html(groups=None):
-    rows = []
-    for label, tags in (groups or SKILLS):
-        chips = "".join(f'<span class="tag">{t}</span>' for t in tags)
-        rows.append(f'<div class="skill-row"><span class="skill-label">{label}</span><div class="card-tags">{chips}</div></div>')
-    return f'<div class="skills">{"".join(rows)}</div>'
+    rows = "".join(f'<dt>{label}</dt><dd>{", ".join(tags)}</dd>' for label, tags in (groups or SKILLS))
+    return f'<dl class="facts">{rows}</dl>'
 
 
 def person_schema():
@@ -770,12 +773,12 @@ def person_schema():
 def build_404():
     body = """
 <div class="post-header">
-<h1 class="post-title">page not found</h1>
+<h1 class="post-title">Page not found</h1>
 <p class="post-description">That page doesn't exist, or it moved. Try the <a href="/">home page</a> or the <a href="/projects/">projects</a>.</p>
 </div>
 """
     # Served from any URL depth, so this page uses root-absolute paths.
-    write("404.html", page("not found", "", "/", body))
+    write("404.html", page("Not found", "", "/", body))
 
 
 def build_sitemap():
@@ -787,10 +790,11 @@ def build_sitemap():
 
 def build_about():
     p = ""
+    selected = "\n".join(pub_item(x, p) for x in PUBS if x["selected"])
     body = f"""
 <div class="post-header">
 <h1 class="post-title"><span class="first">{SITE['first']}</span> {SITE['last']}</h1>
-<p class="post-description">Junghyun (Joanne) Yun · M.S. student, Industrial &amp; Systems Engineering, UW–Madison</p>
+<p class="post-description">Junghyun Yun · M.S. student, Industrial &amp; Systems Engineering, UW–Madison</p>
 </div>
 <article class="clearfix">
 <div class="profile">
@@ -800,17 +804,21 @@ def build_about():
 <div class="about-text">{ABOUT_HTML}</div>
 </article>
 
-<h2 class="section-title">My Life Graph</h2>
-<p class="post-description">Tap a point or use the arrows.</p>
+<h2 class="section-title">Selected publications</h2>
+<ol class="bibliography">{selected}</ol>
+<p class="more"><a href="publications/">All publications</a></p>
+
+<h2 class="section-title">My life graph</h2>
+<p class="post-description">Click a point or use the arrows.</p>
 {journey_html()}
 
-<h2 class="section-title">skills</h2>
+<h2 class="section-title">Skills</h2>
 {skills_html()}
 
-<h2 class="section-title">selected coursework</h2>
+<h2 class="section-title">Selected coursework</h2>
 {skills_html(COURSEWORK)}
 """
-    write("index.html", page("about", "about", p, body, head_extra=person_schema()))
+    write("index.html", page("about", "About", p, body, head_extra=person_schema()))
 
 
 def build_publications():
@@ -827,12 +835,12 @@ def build_publications():
     parts.append("</ol>")
     body = f"""
 <div class="post-header">
-<h1 class="post-title">publications</h1>
+<h1 class="post-title">Publications</h1>
 <p class="post-description">Papers, posters, and talks. Also on <a href="{SITE['scholar']}">Google Scholar</a>.</p>
 </div>
 {''.join(parts)}
 """
-    write("publications/index.html", page("publications", "publications", p, body, path="publications/"))
+    write("publications/index.html", page("Publications", "Publications", p, body, path="publications/"))
 
 
 def build_projects():
@@ -844,36 +852,29 @@ def build_projects():
 <h3 class="card-title">{r['title']}</h3>
 <p class="card-sub">{r['sub']}</p>
 <p class="card-text">{r['blurb']}</p>
-<div class="card-tags">{''.join(f'<span class="tag">{t}</span>' for t in r['tags'])}</div>
+<p class="card-tags">{' · '.join(r['tags'])}</p>
 </div></a>"""
         for r in RESEARCH
     )
-    vcards = []
+    rows = []
     for b in BUILDS:
-        thumb = (f'<div class="img-thumb" style="background-image:url(\'{p}{b["img"]}\')"></div>'
-                 if b.get("img") else f'<div class="icon-thumb"><i class="{b["icon"]}"></i></div>')
-        tag = "a" if b["url"] else "div"
-        href = f' href="{b["url"]}"' if b["url"] else ""
-        gh = ' <i class="fa-brands fa-github" style="font-size:0.9rem"></i>' if "github.com" in b["url"] else ""
-        vcards.append(f"""<{tag} class="vcard"{href}>
-{thumb}
-<div class="card-body">
-<h3 class="card-title">{b['title']}{gh}</h3>
-<p class="card-sub">{b['sub']}</p>
-<p class="card-text">{b['text']}</p>
-<div class="card-tags">{''.join(f'<span class="tag">{t}</span>' for t in b['tags'])}</div>
-</div></{tag}>""")
+        title = f'<a href="{b["url"]}">{b["title"]}</a>' if b["url"] else b["title"]
+        thumb = f'<img class="side-thumb" src="{p}{b["img"]}" alt="" loading="lazy">' if b.get("img") else ""
+        rows.append(f"""<li class="side-item">{thumb}
+<h3 class="side-title">{title}</h3>
+<p class="side-sub">{b['sub']}</p>
+<p class="side-text">{b['text']} <span class="side-tags">{' · '.join(b['tags'])}</span></p>
+</li>""")
     body = f"""
 <div class="post-header">
-<h1 class="post-title">projects</h1>
-<p class="post-description">Research first, then things I built for fun, for class, or in a hackathon.</p>
+<h1 class="post-title">Projects</h1>
 </div>
-<h2 class="section-title">research</h2>
+<h2 class="section-title">Research</h2>
 <div class="proj-list">{hcards}</div>
-<h2 class="section-title">builds &amp; side projects</h2>
-<div class="grid">{''.join(vcards)}</div>
+<h2 class="section-title">Other projects</h2>
+<ul class="side-list">{''.join(rows)}</ul>
 """
-    write("projects/index.html", page("projects", "projects", p, body, path="projects/"))
+    write("projects/index.html", page("Projects", "Projects", p, body, path="projects/"))
 
     for r in RESEARCH:
         pp = "../../"
@@ -884,9 +885,9 @@ def build_projects():
 </div>
 <p class="project-meta">{r['meta']}</p>
 <div class="content">{r['body']}</div>
-<a class="back-link" href="../">← all projects</a>
+<a class="back-link" href="../">All projects</a>
 """
-        write(f"projects/{r['slug']}/index.html", page(r["title"], "projects", pp, body, r["blurb"], path=f"projects/{r['slug']}/"))
+        write(f"projects/{r['slug']}/index.html", page(r["title"], "Projects", pp, body, r["blurb"], path=f"projects/{r['slug']}/"))
 
 
 def build_news():
@@ -894,10 +895,10 @@ def build_news():
     # Links inside news items are written relative to the site root.
     items = [(d, t.replace('href="projects/', f'href="{p}projects/').replace('href="publications/', f'href="{p}publications/')) for d, t in NEWS]
     body = f"""
-<div class="post-header"><h1 class="post-title">news</h1></div>
+<div class="post-header"><h1 class="post-title">News</h1></div>
 {news_table(items)}
 """
-    write("news/index.html", page("news", "news", p, body, path="news/"))
+    write("news/index.html", page("News", "News", p, body, path="news/"))
 
 
 def build_cv():
@@ -906,7 +907,8 @@ def build_cv():
     for name, items in CV_SECTIONS:
         rows = []
         for what, when, detail, bullets in items:
-            rows.append(f'<div class="cv-item"><span class="what">{what}</span><span class="when">{when}</span></div>')
+            if what or when:
+                rows.append(f'<div class="cv-item"><span class="what">{what}</span><span class="when">{when}</span></div>')
             if detail:
                 rows.append(f'<p class="cv-detail">{detail}</p>')
             if bullets:
@@ -914,15 +916,12 @@ def build_cv():
         secs.append(f'<section class="cv-section"><h2>{name}</h2>{"".join(rows)}</section>')
     body = f"""
 <div class="cv-head">
-<div class="post-header"><h1 class="post-title">cv</h1><p class="post-description">Last updated {SITE['updated']}. The PDF is the full version.</p></div>
+<div class="post-header"><h1 class="post-title">CV</h1><p class="post-description">Last updated {SITE['updated']}.</p></div>
 <a class="pdf-btn" href="{p}{SITE['cv_pdf']}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> PDF</a>
 </div>
-<object class="pdf-frame" data="{p}{SITE['cv_pdf']}#view=FitH" type="application/pdf">
-<p style="padding:16px">Your browser can't show the PDF here. <a href="{p}{SITE['cv_pdf']}">Download the CV</a> instead.</p>
-</object>
 {''.join(secs)}
 """
-    write("cv/index.html", page("cv", "cv", p, body, path="cv/"))
+    write("cv/index.html", page("CV", "CV", p, body, path="cv/"))
 
 
 def write(rel, text):

@@ -606,3 +606,60 @@ footer a { color: #ff8a8e; }
 .jg-text:empty { display: none; }
 .jg-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 0.9rem; }
 .jg-link[hidden] { display: none; }
+
+/* ---------- readability pass: heavier body text, shorter lines, quieter chrome ---------- */
+body { font-weight: 400; line-height: 1.6; padding-bottom: 0; }
+b, strong { font-weight: 600; }
+.nav-links a { font-weight: 400; }
+.nav-links a.active { font-weight: 500; }
+.post-title { font-weight: 400; letter-spacing: -0.01em; }
+.about-text p, .content > p, .content > ul, .content > h3, .project-meta { max-width: 68ch; }
+h2.section-title { font-size: 1.4rem; font-weight: 600; margin: 52px 0 14px; }
+h2.section-title a { color: inherit; }
+.content h3 { font-size: 1.1rem; font-weight: 600; margin-top: 32px; }
+.phd-callout { margin: 0 0 1.1rem; }
+.more { margin: 2px 0 0; font-size: 0.95rem; }
+
+/* skills and coursework as plain rows */
+.facts { display: grid; grid-template-columns: 9.5rem 1fr; gap: 6px 18px; margin: 0; }
+.facts dt { color: var(--text-muted); }
+.facts dd { margin: 0; }
+@media (max-width: 540px) {
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dt { margin-top: 10px; font-size: 0.9rem; }
+}
+
+/* publications */
+.abbr, .abbr.alt, .abbr.soft { background: none; color: var(--text-muted); border: 1px solid var(--divider); }
+.year-heading { color: var(--text-muted); text-align: left; font-size: 1.05rem; font-weight: 600; }
+.pub .abbr-col { flex-basis: 128px; }
+
+/* research cards */
+.hcard { box-shadow: none; }
+a.hcard:hover { transform: none; box-shadow: none; border-color: var(--text-muted); }
+.hcard .card-tags { display: block; margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+
+/* other projects as a list */
+.side-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.side-item { padding: 18px 0; border-top: 1px solid var(--divider); overflow: hidden; }
+.side-item:last-child { border-bottom: 1px solid var(--divider); }
+.side-thumb { float: right; width: 168px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; border: 1px solid var(--divider); margin: 4px 0 8px 20px; }
+.side-title { font-size: 1.08rem; font-weight: 600; margin: 0; }
+.side-title a { color: var(--text); text-decoration: underline; text-decoration-color: var(--divider); text-underline-offset: 3px; }
+.side-title a:hover { color: var(--theme); text-decoration-color: currentColor; }
+.side-sub { color: var(--text-muted); font-size: 0.9rem; margin: 2px 0 6px; }
+.side-text { margin: 0; max-width: 68ch; }
+.side-tags { color: var(--text-muted); font-size: 0.85rem; }
+@media (max-width: 540px) { .side-thumb { width: 112px; margin-left: 14px; } }
+
+/* news */
+.news-table th { width: 6.5rem; font-weight: 500; color: var(--text-muted); }
+
+/* footer sits at the end of the page */
+footer { position: static; background: none; color: var(--text-muted); border-top: 1px solid var(--divider); margin-top: 64px; padding: 18px 16px 28px; font-size: 0.8rem; }
+
+/* phones: smaller photo beside the text, so the first screen is not only the photo */
+@media (max-width: 640px) {
+  .profile { float: right; width: 38%; margin: 4px 0 10px 14px; }
+  .profile .caption { display: none; }
+}

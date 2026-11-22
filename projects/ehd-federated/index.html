@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="../../assets/css/main.css">
-<script src="../../assets/js/main.js"></script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2849fddd">
+<script src="../../assets/js/main.js?v=1052202a"></script>
 </head>
 <body>
 <header class="navbar">
@@ -29,11 +29,11 @@
 <a class="navbar-brand" href="../../"><span class="first">Joanne</span> Yun</a>
 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 <ul class="nav-links">
-<li><a href="../../">about</a></li>
-<li><a href="../../publications/">publications</a></li>
-<li><a href="../../projects/" class="active">projects</a></li>
-<li><a href="../../news/">news</a></li>
-<li><a href="../../cv/">cv</a></li>
+<li><a href="../../">About</a></li>
+<li><a href="../../publications/">Publications</a></li>
+<li><a href="../../projects/" class="active">Projects</a></li>
+<li><a href="../../news/">News</a></li>
+<li><a href="../../cv/">CV</a></li>
 <li><button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
 </ul>
 </div>
@@ -50,21 +50,21 @@
 
 <div class="fig-row">
 <div class="figure"><img src="../../assets/img/projects/ehd_setup.jpg" alt="EHD printing setup schematic"><figcaption>EHD printing setup and how frequency changes line width.</figcaption></div>
-<div class="figure"><img src="../../assets/img/projects/ehd_fl.jpg" alt="Federated learning server and clients diagram"><figcaption>Each printing system is a client; only model parameters go to the server.</figcaption></div>
+<div class="figure"><img src="../../assets/img/projects/ehd_fl.jpg" alt="Federated learning server and clients diagram"><figcaption>Each printing system is a client, and only model parameters go to the server.</figcaption></div>
 </div>
 
 <h3>My part</h3>
 <ul>
-<li>Built individual XGBoost regressors and data-processing pipelines for <b>8 printing-system clients</b> in a study reporting 1,185 experimental runs. These are the baseline the federated framework is compared against.</li>
-<li>Showed that a strong within-client model (<b>R² = 0.983</b>) gave <b>negative R²</b> on four of the eight clients when transferred. That cross-system failure is the motivation for the federated comparison.</li>
+<li>Built the per-client XGBoost baselines for 8 printing systems (1,185 runs), the models the federated framework is compared against.</li>
+<li>Showed that the best single-client model (R² 0.983 on its own data) went <b>negative</b> on four of the eight clients.</li>
 <li>Traced the failure to non-IID client data (different substrates, printers, operators, and available features) and built the pandas ETL pipeline that made the client datasets comparable.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/ehd_scatter.jpg" alt="Actual vs predicted line width for individual, centralized, and federated learning"><figcaption>Actual vs. predicted line width for individual, centralized, and federated learning. Figure from Zhang, Yun &amp; Qin, <i>Manufacturing Letters</i> 49 (2026), CC BY-NC-ND 4.0.</figcaption></div>
 </div>
-<a class="back-link" href="../">← all projects</a>
+<a class="back-link" href="../">All projects</a>
 
 </main>
-<footer>© Copyright 2026 Junghyun (Joanne) Yun. Layout inspired by the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Last updated: November 18, 2026.</footer>
+<footer>© 2026 Junghyun (Joanne) Yun. Last updated November 18, 2026.</footer>
 </body>
 </html>

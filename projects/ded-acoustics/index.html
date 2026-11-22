@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acoustic Process Monitoring in Directed Energy Deposition | Joanne Yun</title>
-<meta name="description" content="Separating what the laser, the powder feed, and the motion system each sound like, and finding a 7–8.5 kHz transient that only appears when the laser switches on.">
+<meta name="description" content="Separating what the laser, the powder feed, and the motion system each sound like. A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.">
 <meta name="author" content="Junghyun (Joanne) Yun">
 <meta property="og:title" content="Acoustic Process Monitoring in Directed Energy Deposition | Joanne Yun">
-<meta property="og:description" content="Separating what the laser, the powder feed, and the motion system each sound like, and finding a 7–8.5 kHz transient that only appears when the laser switches on.">
+<meta property="og:description" content="Separating what the laser, the powder feed, and the motion system each sound like. A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.">
 <link rel="canonical" href="https://joannemiki57.github.io/projects/ded-acoustics/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joannemiki57.github.io/projects/ded-acoustics/">
@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="../../assets/css/main.css">
-<script src="../../assets/js/main.js"></script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2849fddd">
+<script src="../../assets/js/main.js?v=1052202a"></script>
 </head>
 <body>
 <header class="navbar">
@@ -29,11 +29,11 @@
 <a class="navbar-brand" href="../../"><span class="first">Joanne</span> Yun</a>
 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 <ul class="nav-links">
-<li><a href="../../">about</a></li>
-<li><a href="../../publications/">publications</a></li>
-<li><a href="../../projects/" class="active">projects</a></li>
-<li><a href="../../news/">news</a></li>
-<li><a href="../../cv/">cv</a></li>
+<li><a href="../../">About</a></li>
+<li><a href="../../publications/">Publications</a></li>
+<li><a href="../../projects/" class="active">Projects</a></li>
+<li><a href="../../news/">News</a></li>
+<li><a href="../../cv/">CV</a></li>
 <li><button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
 </ul>
 </div>
@@ -46,23 +46,23 @@
 </div>
 <p class="project-meta">Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · Research intern</p>
 <div class="content">
-<p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. To find a sound that actually belongs to the process, you need to know which subsystem is making which sound.</p>
+<p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. So the first job was to work out which subsystem makes which sound.</p>
 
 <div class="figure"><img src="../../assets/img/projects/ded_spectrogram.jpg" alt="Spectrogram of a DED run against program time"><figcaption>Spectrogram of a DED run (0–8 kHz) against machine program time.</figcaption></div>
 
 <h3>What I did</h3>
 <ul>
 <li>Analyzed a six-run isolation experiment in which powder feed, stage motion, and laser were switched on independently.</li>
-<li>Synchronized audio, video, and machine logs by regressing the panel O<sub>2</sub> readings against the log, with a <b>0.17 s</b> residual. This corrected an earlier manual offset estimate by 3.4 s.</li>
+<li>Synchronized audio, video, and machine logs by regressing the panel O<sub>2</sub> readings against the log, with a 0.17 s residual. This corrected an earlier manual offset estimate by 3.4 s.</li>
 <li>Mapped G-code operations to machine-log timestamps and segmented the audio into contour, infill, traverse, and layer transition, so laser-on and laser-off runs of the same operation could be compared directly.</li>
-<li>Showed that the laser cannot be detected from band energy alone (under 0.4 dB difference). Event-related averaging over 45 laser-on edges then recovered a <b>7–8.5 kHz burst</b> at about 6σ that is absent from the laser-off control, a candidate process signature for further study.</li>
+<li>Showed that the laser cannot be detected from band energy alone (under 0.4 dB difference). Averaging over 45 laser-on edges then recovered a <b>7–8.5 kHz burst</b> at about 6σ that is absent from the laser-off control. It may be a signature of the laser itself.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/ded_timefreq.jpg" alt="Waveform and spectrogram of a synchronized run"><figcaption>Waveform and spectrogram of one synchronized run.</figcaption></div>
 </div>
-<a class="back-link" href="../">← all projects</a>
+<a class="back-link" href="../">All projects</a>
 
 </main>
-<footer>© Copyright 2026 Junghyun (Joanne) Yun. Layout inspired by the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Last updated: November 18, 2026.</footer>
+<footer>© 2026 Junghyun (Joanne) Yun. Last updated November 18, 2026.</footer>
 </body>
 </html>

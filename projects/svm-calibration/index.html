@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<link rel="stylesheet" href="../../assets/css/main.css">
-<script src="../../assets/js/main.js"></script>
+<link rel="stylesheet" href="../../assets/css/main.css?v=2849fddd">
+<script src="../../assets/js/main.js?v=1052202a"></script>
 </head>
 <body>
 <header class="navbar">
@@ -29,11 +29,11 @@
 <a class="navbar-brand" href="../../"><span class="first">Joanne</span> Yun</a>
 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 <ul class="nav-links">
-<li><a href="../../">about</a></li>
-<li><a href="../../publications/">publications</a></li>
-<li><a href="../../projects/" class="active">projects</a></li>
-<li><a href="../../news/">news</a></li>
-<li><a href="../../cv/">cv</a></li>
+<li><a href="../../">About</a></li>
+<li><a href="../../publications/">Publications</a></li>
+<li><a href="../../projects/" class="active">Projects</a></li>
+<li><a href="../../news/">News</a></li>
+<li><a href="../../cv/">CV</a></li>
 <li><button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
 </ul>
 </div>
@@ -46,13 +46,13 @@
 </div>
 <p class="project-meta">Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · with Miratek and Hyundai Translead</p>
 <div class="content">
-<p>Surround-view systems stitch four fisheye cameras into a single bird's-eye view. If one camera is slightly rotated, the seams tear. Factory calibration uses printed targets; the goal here was to calibrate without them, so a truck or bus can keep itself calibrated after it leaves the factory.</p>
+<p>Surround-view systems stitch four fisheye cameras into a single bird's-eye view. If one camera is slightly rotated, the seams tear. Factory calibration uses printed targets. The goal here was to calibrate without them, so a truck or bus can keep itself calibrated after it leaves the factory.</p>
 
 <div class="figure"><img src="../../assets/img/projects/calib_grid.jpg" alt="Four fisheye views with projected ground grids"><figcaption>Projected ground grids on all four fisheye cameras, used to check the extrinsics.</figcaption></div>
 
 <h3>What I did</h3>
 <ul>
-<li>Proposed a target-free extrinsic calibration method that uses the <b>vehicle body boundary</b> as a geometric constraint, estimating roll and then yaw with gradient-based boundary detection and Huber-loss optimization.</li>
+<li>Proposed a target-free extrinsic calibration method that uses the vehicle body boundary as a geometric constraint, estimating roll and then yaw with gradient-based boundary detection and Huber-loss optimization.</li>
 <li>Reached a <b>median roll error of 1.21–1.68°</b> across 232 camera views from 58 real bus images, and cut the worst-case error from 26.8° to 19.2° compared with the existing method, measured in a C++/OpenCV evaluation harness.</li>
 <li>Traced about half of the remaining error to a per-camera systematic bias, and found a simulator update that had silently corrupted the ground truth for 56 of 58 sessions.</li>
 </ul>
@@ -62,9 +62,9 @@
 <div class="figure"><img src="../../assets/img/projects/calib_sim.jpg" alt="Simulated fisheye front view"><figcaption>A simulated fisheye front view from the surround-view simulator.</figcaption></div>
 </div>
 </div>
-<a class="back-link" href="../">← all projects</a>
+<a class="back-link" href="../">All projects</a>
 
 </main>
-<footer>© Copyright 2026 Junghyun (Joanne) Yun. Layout inspired by the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Last updated: November 18, 2026.</footer>
+<footer>© 2026 Junghyun (Joanne) Yun. Last updated November 18, 2026.</footer>
 </body>
 </html>
