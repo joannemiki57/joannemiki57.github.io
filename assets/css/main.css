@@ -531,81 +531,39 @@ footer a { color: #ff8a8e; }
 }
 
 /* Life graph ("how I got here") */
-:root { --twist: #b7791f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --twist: #e3b459; } }
-:root[data-theme="dark"] { --twist: #e3b459; }
 
-.journey { margin: 10px 0 8px; }
+.journey { margin: 6px 0 8px; }
 .jg-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.jg-area { fill: var(--theme); opacity: 0.07; }
-.jg-line { fill: none; stroke: var(--theme); stroke-width: 2.6; stroke-linecap: round; }
-.jg-future { fill: none; stroke: var(--theme); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.8; }
-.jg-axis, .jg-tick { stroke: var(--divider); stroke-width: 1.2; }
-.jg-year { fill: var(--text-muted); font-size: 15px; text-anchor: middle; font-family: inherit; }
-.jg-band0 { fill: var(--bg-soft); }
-.jg-band1 { fill: var(--tint); }
-.jg-band-label { fill: var(--text-muted); font-size: 12px; text-anchor: middle; font-style: italic; font-family: inherit; }
+.jg-axis { stroke: var(--divider); stroke-width: 1; }
+.jg-line { fill: none; stroke: var(--text-muted); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.jg-future { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.jg-year { fill: var(--text-muted); font-size: 13px; }
+.jg-note { fill: var(--text); font-size: 13px; font-weight: 500; text-anchor: middle; pointer-events: none; }
 .jg-pt { cursor: pointer; outline: none; }
 .jg-hit { fill: transparent; }
-.jg-dot { fill: var(--bg); stroke: var(--theme); stroke-width: 2.2; transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; }
-.jg-twist { stroke: var(--twist); }
-.jg-next { stroke-dasharray: 3 3; }
-.jg-q { fill: var(--theme); font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; font-family: inherit; }
-.jg-pt:hover .jg-dot, .jg-pt:focus-visible .jg-dot { transform: scale(1.35); }
-.jg-pt.active .jg-dot { fill: var(--theme); transform: scale(1.5); }
-.jg-pt.active .jg-twist { fill: var(--twist); }
-.jg-pt.active .jg-q { fill: var(--bg); }
-
-.jg-card {
-  margin-top: 10px;
-  padding: 14px 18px 12px;
-  background: var(--bg-soft);
-  border-radius: 8px;
-  min-height: 112px;
-}
-.jg-meta { display: flex; gap: 10px; align-items: baseline; font-size: 0.85rem; color: var(--text-muted); }
-.jg-kind {
-  display: inline-block;
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-.jg-kind::first-letter { text-transform: uppercase; }
-.jg-card.twist .jg-kind { background: var(--twist); color: var(--bg); }
-.jg-title { margin: 4px 0 4px; font-size: 1.1rem; font-weight: 500; }
-.jg-text { margin: 0 0 8px; }
-.jg-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.jg-nav button {
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 1px solid var(--divider); background: var(--bg); color: var(--text);
-  cursor: pointer; font-size: 0.8rem;
-}
-.jg-nav button:hover { border-color: var(--theme); color: var(--theme); }
-.jg-count { font-size: 0.85rem; color: var(--text-muted); min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
-.jg-legend { margin-left: auto; display: flex; gap: 14px; font-size: 0.8rem; color: var(--text-muted); }
-.jg-key { display: inline-flex; align-items: center; gap: 6px; }
-.jg-key i { display: inline-block; width: 9px; height: 9px; border: 2px solid var(--theme); border-radius: 50%; }
-.jg-key i.jg-k-t { border-color: var(--twist); border-radius: 1px; transform: rotate(45deg); width: 8px; height: 8px; }
-@media (max-width: 540px) {
-  .jg-band-label { display: none; }
-  .jg-year { font-size: 22px; }
-  .jg-legend { margin-left: 0; width: 100%; }
-}
-.jg-turn { fill: var(--theme); }
-.jg-ring { fill: none; stroke: var(--theme); stroke-width: 1.4; opacity: 0.45; }
-.jg-pt.active .jg-turn { fill: var(--theme); }
-.jg-split { stroke: var(--divider); stroke-width: 1.2; stroke-dasharray: 3 4; }
-.jg-era { fill: var(--text-muted); font-size: 12px; font-style: italic; font-family: inherit; }
-.jg-key i.jg-k-u { background: var(--theme); }
-@media (max-width: 540px) { .jg-era { font-size: 18px; } }
-@media (max-width: 540px) { .jg-minor { display: none; } }
+.jg-dot { fill: var(--text-muted); transition: r 0.15s ease, fill 0.15s ease; }
+.jg-dot.jg-hot { fill: var(--theme); }
+.jg-q { fill: var(--text-muted); font-size: 16px; text-anchor: middle; pointer-events: none; }
+.jg-pt:hover .jg-dot, .jg-pt:focus-visible .jg-dot { r: 5px; fill: var(--theme); }
+.jg-pt.active .jg-dot { r: 6px; fill: var(--theme); }
+.jg-pt.active .jg-q { fill: var(--theme); }
+.jg-card { margin-top: 6px; min-height: 120px; }
+.jg-meta { font-size: 0.85rem; color: var(--text-muted); }
+.jg-title { margin: 2px 0 4px; font-size: 1.05rem; }
+.jg-text { margin: 0 0 8px; color: var(--text); }
 .jg-text:empty { display: none; }
 .jg-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 0.9rem; }
 .jg-link[hidden] { display: none; }
+.jg-nav { display: flex; align-items: center; gap: 4px; }
+.jg-nav button { border: 0; background: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; font-size: 0.85rem; }
+.jg-nav button:hover { color: var(--theme); }
+.jg-count { font-size: 0.8rem; color: var(--text-muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) {
+  .jg-year { font-size: 24px; }
+  .jg-minor { display: none; }
+  .jg-note { font-size: 24px; }
+  .jg-q { font-size: 30px; }
+}
 
 /* ---------- readability pass: heavier body text, shorter lines, quieter chrome ---------- */
 body { font-weight: 400; line-height: 1.6; padding-bottom: 0; }
@@ -706,7 +664,6 @@ a.hcard:hover .card-title { color: var(--theme); }
 .news-table, .bibliography, .cv-section, .proj-list { max-width: 46rem; }
 
 /* life graph labels stay readable on phones */
-@media (max-width: 540px) { .jg-year { font-size: 28px; } }
 .pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 600; }
 .side-list { max-width: 46rem; }
 .fig-row { align-items: start; }

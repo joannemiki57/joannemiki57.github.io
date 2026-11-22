@@ -423,8 +423,7 @@ JOURNEY_LINKS = {
     "3rd of 33, IISE QCRE Data Challenge": ("See the LinkedIn post", "https://www.linkedin.com/feed/update/urn:li:share:7450645378946846720/"),
     "Co-founded RTOS": ("Visit the website", "https://www.rltosim.com/"),
 }
-YEAR_TICKS = [2004, 2014, 2019, 2023, 2025, 2026, 2027.67]   # 2027 sits under the Fall 2027 point
-SPLIT = 2023.0          # left of this the x axis is squeezed, right of it zoomed in
+YEAR_TICKS = [2004, 2014, 2022, 2025, 2026]
 
 
 def _hermite_path(xs, ys):
@@ -449,71 +448,61 @@ def _hermite_path(xs, ys):
 
 
 def journey_html():
-    W, H = 800, 292
-    X0, XS, X1 = 30, 238, 770          # left edge, era split, right edge
-    Y0, Y1 = 262, 12                   # baseline and top (the ? node sits at the top)
-    early = [j for j in JOURNEY if j[0] < SPLIT]
-    late = [j for j in JOURNEY if j[0] >= SPLIT]
-    # Points are spaced evenly within each era, so dense years stay readable.
-    knots = [(j[0], X0 + 6 + i * (XS - 26 - X0) / (len(early) - 1)) for i, j in enumerate(early)]
-    knots += [(j[0], XS + 22 + i * (X1 - 12 - XS - 22) / (len(late) - 1)) for i, j in enumerate(late)]
+    W, H = 800, 250
+    X0, X1 = 24, 776
+    Y0, Y1 = 206, 18                   # baseline and top
+    TOP = 10.5                         # levels above this are clipped to the top (the ? point)
+    n = len(JOURNEY)
+    fx = lambda i: X0 + i * (X1 - X0) / (n - 1)          # evenly spaced, so busy years stay readable
+    fy = lambda lv: Y0 - min(lv, TOP) / TOP * (Y0 - Y1)
 
-    def fx(t):
-        if t <= knots[0][0]:
-            return knots[0][1]
-        for (t0, x0), (t1, x1) in zip(knots, knots[1:]):
-            if t0 <= t <= t1:
-                return x0 + (x1 - x0) * (t - t0) / (t1 - t0)
-        return X1
-    fy = lambda lv: Y0 - 10 - lv * (Y0 - 10 - Y1) / 14
-
-    solid = [j for j in JOURNEY if j[1] != "n"]
-    xs = [fx(j[0]) for j in solid]
-    ys = [fy(j[6]) for j in solid]
+    solid = [k for k, j in enumerate(JOURNEY) if j[1] != "n"]
+    xs = [fx(k) for k in solid]
+    ys = [fy(JOURNEY[k][6]) for k in solid]
     path = _hermite_path(xs, ys)
-    area = path + f" L{xs[-1]:.1f},{Y0} L{xs[0]:.1f},{Y0} Z"
-    nxt = JOURNEY[-1]
-    nx, ny = fx(nxt[0]), fy(nxt[6])
+    now = solid[-1]
+    turn = next(k for k, j in enumerate(JOURNEY) if j[1] == "u")
+    nx, ny = fx(n - 1), fy(JOURNEY[-1][6])
 
     pts, data = [], []
-    for i, (t, kind, dlab, place, title, text, lv) in enumerate(JOURNEY):
-        x, y = fx(t), fy(lv)
-        shape = {
-            "m": f'<circle class="jg-dot" cx="{x:.1f}" cy="{y:.1f}" r="5"/>',
-            "t": f'<polygon class="jg-dot jg-twist" points="{x:.1f},{y - 6.5:.1f} {x + 6.5:.1f},{y:.1f} {x:.1f},{y + 6.5:.1f} {x - 6.5:.1f},{y:.1f}"/>',
-            "u": f'<circle class="jg-ring" cx="{x:.1f}" cy="{y:.1f}" r="11"/><circle class="jg-dot jg-turn" cx="{x:.1f}" cy="{y:.1f}" r="6"/>',
-            "n": f'<circle class="jg-dot jg-next" cx="{x:.1f}" cy="{y:.1f}" r="9"/><text class="jg-q" x="{x:.1f}" y="{y + 4.5:.1f}">?</text>',
-        }[kind]
-        pts.append(f'<g class="jg-pt" data-i="{i}" aria-label="{esc(dlab + ": " + title)}">'
-                   f'<circle class="jg-hit" cx="{x:.1f}" cy="{y:.1f}" r="11"/>{shape}</g>')
+    for k, (t, kind, dlab, place, title, text, lv) in enumerate(JOURNEY):
+        x, y = fx(k), fy(lv)
+        hot = k in (turn, now)
+        if kind == "n":
+            mark = f'<text class="jg-q" x="{x:.1f}" y="{y + 5:.1f}">?</text>'
+        else:
+            mark = f'<circle class="jg-dot{" jg-hot" if hot else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{5 if hot else 2.6}"/>'
+        pts.append(f'<g class="jg-pt" data-i="{k}" tabindex="-1" aria-label="{esc(dlab + ": " + title)}">'
+                   f'<circle class="jg-hit" cx="{x:.1f}" cy="{y:.1f}" r="12"/>{mark}</g>')
         link = JOURNEY_LINKS.get(title)
         data.append({"date": dlab, "place": place, "title": title, "text": text,
-                     "link": link[1] if link else "", "linkLabel": link[0] if link else "",
-                     "kind": {"m": "milestone", "t": "plot twist", "u": "turning point", "n": "next"}[kind]})
+                     "link": link[1] if link else "", "linkLabel": link[0] if link else ""})
 
-    years = "".join(
-        f'<line class="jg-tick" x1="{fx(y):.1f}" x2="{fx(y):.1f}" y1="{Y0}" y2="{Y0 + 6}"/>'
-        f'<text class="jg-year{' jg-minor' if y == 2019 else ''}" x="{fx(y):.1f}" y="{Y0 + 22}">{int(y)}</text>' for y in YEAR_TICKS)
+    labels = (f'<text class="jg-note" x="{fx(turn):.1f}" y="{fy(JOURNEY[turn][6]) + 24:.1f}">Turning point</text>'
+              f'<text class="jg-note" x="{fx(now) - 12:.1f}" y="{fy(JOURNEY[now][6]) - 8:.1f}" text-anchor="end">Now</text>')
+    years = []
+    for y in YEAR_TICKS:
+        k = next((k for k, j in enumerate(JOURNEY) if int(j[0]) == y), None)
+        if k is not None:
+            anchor = "start" if k == 0 else "middle"
+            minor = " jg-minor" if y in (2014, 2022, 2025) else ""
+            years.append(f'<text class="jg-year{minor}" x="{fx(k):.1f}" y="{Y0 + 30}" text-anchor="{anchor}">{y}</text>')
     svg = f"""<svg class="jg-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Life graph, 2004 to 2027">
-<path class="jg-area" d="{area}"/>
+<line class="jg-axis" x1="{X0}" x2="{X1}" y1="{Y0 + 10}" y2="{Y0 + 10}"/>
 <path class="jg-line" d="{path}"/>
-<path class="jg-future" d="M{xs[-1]:.1f},{ys[-1]:.1f} Q{nx - 6:.1f},{ys[-1]:.1f} {nx:.1f},{ny:.1f}"/>
-<line class="jg-axis" x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}"/>
-{years}
+<path class="jg-future" d="M{xs[-1]:.1f},{ys[-1]:.1f} Q{nx - 4:.1f},{ys[-1]:.1f} {nx:.1f},{ny + 8:.1f}"/>
+{labels}
+{''.join(years)}
 {''.join(pts)}
 </svg>"""
-    legend = ('<span class="jg-key"><i class="jg-k-m"></i>milestone</span>'
-              '<span class="jg-key"><i class="jg-k-t"></i>plot twist</span>'
-              '<span class="jg-key"><i class="jg-k-u"></i>turning point</span>')
-    start = next(i for i, j in enumerate(JOURNEY) if j[1] == "u")
-    return f"""<div class="journey" data-start="{start}">
+    return f"""<div class="journey" data-start="{now}">
 {svg}
 <div class="jg-card" aria-live="polite">
-<div class="jg-meta"><span class="jg-date"></span><span class="jg-kind"></span></div>
+<div class="jg-meta"><span class="jg-date"></span></div>
 <h3 class="jg-title"></h3>
 <p class="jg-text"></p>
 <a class="jg-link" href="#" target="_blank" rel="noopener" hidden><i class="fa-brands fa-youtube"></i> <span></span></a>
-<div class="jg-nav"><button class="jg-prev" aria-label="Previous point"><i class="fa-solid fa-chevron-left"></i></button><span class="jg-count"></span><button class="jg-next-btn" aria-label="Next point"><i class="fa-solid fa-chevron-right"></i></button><span class="jg-legend">{legend}</span></div>
+<div class="jg-nav"><button class="jg-prev" aria-label="Previous point"><i class="fa-solid fa-arrow-left"></i></button><button class="jg-next-btn" aria-label="Next point"><i class="fa-solid fa-arrow-right"></i></button><span class="jg-count"></span></div>
 </div>
 <script type="application/json" class="jg-data">{json.dumps(data, ensure_ascii=False)}</script>
 </div>"""
