@@ -663,3 +663,48 @@ footer { position: static; background: none; color: var(--text-muted); border-to
   .profile { float: right; width: 38%; margin: 4px 0 10px 14px; }
   .profile .caption { display: none; }
 }
+
+/* ---------- round 2: own typography, quieter publication controls ---------- */
+body { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-size: 17px; }
+.navbar, .nav-links, .post-description, .project-meta, .card-sub, .side-sub, .side-tags, .card-tags,
+.cv-item .when, .links, .abbr, .jg-meta, .jg-nav, .jg-legend, .news-table th, .facts dt, footer, .figure figcaption,
+.pdf-btn, .more, .back-link, .year-heading { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.jg-svg text { font-family: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif; }
+.navbar-brand { font-weight: 500; }
+.post-title { font-weight: 600; letter-spacing: -0.015em; }
+.header-links { font-size: 1.15rem; gap: 16px; margin-top: 12px; }
+
+/* venue label and links as plain text */
+.abbr, .abbr.alt, .abbr.soft { border: 0; padding: 0; min-width: 0; text-align: left; font-size: 0.85rem; background: none; color: var(--text-muted); }
+.links { gap: 0; margin-top: 6px; }
+.links a, .links button {
+  border: 0; padding: 0; background: none; text-transform: none; letter-spacing: 0;
+  font-size: 0.9rem; color: var(--theme); line-height: 1.6;
+}
+.links a:hover, .links button:hover { color: var(--theme-hover); text-decoration: underline; }
+.links > * + *::before { content: "·"; display: inline-block; margin: 0 8px; color: var(--text-muted); }
+.pub .award { font-family: "Roboto", sans-serif; font-size: 0.9rem; }
+@media (max-width: 640px) { .pub .abbr-col { flex-basis: auto; } }
+
+/* research list: rules instead of boxes */
+.proj-list { gap: 0; }
+.hcard { border: 0; border-top: 1px solid var(--divider); border-radius: 0; background: none; padding: 22px 0; overflow: visible; }
+.proj-list .hcard:last-child { border-bottom: 1px solid var(--divider); }
+.hcard .thumb { flex: 0 0 220px; min-height: 140px; border-radius: 4px; border: 1px solid var(--divider); }
+.hcard .card-body { padding: 0 0 0 22px; }
+a.hcard:hover { border-color: var(--divider); }
+a.hcard:hover .card-title { color: var(--theme); }
+.hcard .card-tags { display: none; }
+@media (max-width: 640px) {
+  .hcard .thumb { flex: none; height: 160px; }
+  .hcard .card-body { padding: 14px 0 0; }
+}
+
+.side-tags { display: block; margin-top: 4px; }
+
+/* comfortable line length on the long pages */
+.news-table, .bibliography, .cv-section, .proj-list { max-width: 46rem; }
+
+/* life graph labels stay readable on phones */
+@media (max-width: 540px) { .jg-year { font-size: 28px; } }
+.pub .title, .card-title, .jg-title, .cv-item .what, .cv-section h2 { font-weight: 600; }

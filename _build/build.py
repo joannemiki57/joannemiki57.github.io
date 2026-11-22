@@ -29,17 +29,15 @@ SITE = {
 }
 
 ABOUT_HTML = """
-<p class="phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027.</b> I'll finish my M.S. at UW–Madison in May 2027. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
+<p class="phd-callout"><b>I'm applying to Ph.D. programs for Fall 2027</b>, and I finish my M.S. in May 2027. <a href="cv/">CV</a> · <a href="mailto:jyun45@wisc.edu">email</a></p>
 
-<p>I'm a master's student in <a href="https://engineering.wisc.edu/department/industrial-systems-engineering/">Industrial &amp; Systems Engineering</a> at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>, advised by <a href="https://directory.engr.wisc.edu/ie/faculty/qin_hantang">Prof. Hantang Qin</a>. I've been a research assistant in his <a href="https://feap.wiscweb.wisc.edu/">Flexible Electronics &amp; Additive Printing (FEAP) Lab</a> since fall 2025, when I first came to Madison as a visiting student. In spring 2026 I also did an independent study with <a href="https://directory.engr.wisc.edu/ie/faculty/liu_kaibo">Prof. Kaibo Liu</a> on federated learning for remaining-useful-life prediction. This past summer I was a research intern in Prof. Martin Jun's Laboratory for Advanced Multiscale Manufacturing (LAMM) at Purdue University.</p>
+<p>I work on machine learning for manufacturing, mostly in-situ process monitoring with multimodal data (audio, video, and machine logs). Lately that means <a href="projects/lpbf-acoustics/">sound</a>, and whether a microphone next to a machine can tell us what is happening in the build, layer by layer. I also work on visual defect inspection, and on federated models that still hold up when the data comes from different machines and labs.</p>
+
+<p>I'm advised by <a href="https://directory.engr.wisc.edu/ie/faculty/qin_hantang">Prof. Hantang Qin</a>, and I've been a research assistant in his <a href="https://feap.wiscweb.wisc.edu/">Flexible Electronics &amp; Additive Printing (FEAP) Lab</a> since fall 2025, when I first came to Madison as a visiting student. In spring 2026 I did an independent study with <a href="https://directory.engr.wisc.edu/ie/faculty/liu_kaibo">Prof. Kaibo Liu</a> on federated learning for remaining-useful-life prediction. This past summer I was a research intern in Prof. Martin Jun's Laboratory for Advanced Multiscale Manufacturing (LAMM) at Purdue.</p>
 
 <p>I did my B.S. in Industrial Engineering at <a href="https://www.ajou.ac.kr/en/index.do">Ajou University</a> in Suwon, South Korea, where I finished first in my class of 139. At Ajou I worked in Prof. Jooyeon Lee's New Industrial Convergence R&amp;D Lab on solar-panel telemetry and a microfluidic sweat sensor.</p>
 
-<p>I work on machine learning for manufacturing, mostly in-situ process monitoring with more than one kind of data. Lately that means <b>sound</b>. Can a microphone next to a machine tell us what is happening in the build, layer by layer? I also work on visual defect inspection, and on federated models that still hold up when the data comes from different machines and labs.</p>
-
-<p>I like to learn new stuff. So far that has meant inkjet printing, the sound of a laser powder bed fusion print, fisheye camera calibration, and an oral cancer screening app, and manufacturing is where most of them meet. Outside the lab I build Lego and keep a long list of movies and books to get through. I also play violin. In 2012 I sat in the front row of the violin section of the UCLA honor orchestra, and <a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">it was on TV</a>.</p>
-
-<p>Feel free to <a href="mailto:jyun45@wisc.edu">reach out</a> if you'd like to chat!</p>
+<p>I like to learn new stuff. So far that has meant inkjet printing, the sound of a laser powder bed fusion print, fisheye camera calibration, and an oral cancer screening app. Most of them meet in manufacturing. Outside the lab I build Lego, play violin, and keep a long list of movies and books to get through. In 2012 I sat in the front row of the violin section of the UCLA honor orchestra, and <a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">it was on TV</a>.</p>
 """
 
 # (date, html). Newest first.
@@ -47,7 +45,7 @@ NEWS = [
     ("Nov 2026", 'Our perforation defect paper is under review at NAMRC 55, and an abstract on vision-language monitoring for micro- and nano-manufacturing was submitted to the IISE Annual Conference 2027. See <a href="publications/">publications</a>.'),
     ("Sep 2026", 'Leading the acoustic team on a DOE FIRE project, monitoring <a href="projects/lpbf-acoustics/">laser powder bed fusion builds with sound and video</a> to predict ductility and yield strength of each printed sample.'),
     ("Sep 2026", "Started my M.S. in Industrial &amp; Systems Engineering at UW–Madison, continuing in Prof. Hantang Qin's FEAP Lab. I'm also the reader/grader for ISyE 320 (Simulation and Probabilistic Modeling) this fall."),
-    ("Sep 2026", "Co-Technical Lead for NSF I-Corps Quantum+X, interviewing people at Quantinuum, Microsoft Quantum, IonQ, and others about how quantum technology could support an LLM for fusion research."),
+    ("Sep 2026", "Co-Technical Lead for NSF I-Corps Quantum+X, interviewing people in the quantum industry about how quantum technology could support an LLM for fusion research."),
     ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at NAMRC 54 (MSEC 2026) and published in <i>Manufacturing Letters</i>.'),
     ("Jun 2026", 'Our perforation defect detection work won 2nd Place at the IEOM Senior Capstone Design Competition in Milwaukee, after placing 3rd of 33 teams in the IISE QCRE Data Challenge.'),
     ("Jun 2026", 'Started a summer research internship at Purdue LAMM with Prof. Martin Jun, working on <a href="projects/ded-acoustics/">acoustic monitoring for directed energy deposition</a> and <a href="projects/svm-calibration/">surround-view camera calibration</a>. I also led Python labs for the KIAT Data Analytics Program.'),
@@ -184,15 +182,16 @@ RESEARCH = [
         "img": "assets/img/projects/lpbf_spectrogram.jpg",
         "blurb": "Predicting the ductility and yield strength of each sample on an LPBF build plate from chamber audio and video. The first step was cutting a 5-hour recording into 209 layers automatically.",
         "tags": ["acoustics", "video", "signal processing", "LPBF"],
-        "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · DOE FIRE project · Team lead, acoustic team",
+        "meta": "DOE FIRE project · Team lead, acoustic team",
         "body": """
 <p>In laser powder bed fusion (LPBF), a recoater spreads powder and a laser melts each layer, and a microphone and a camera in the chamber record all of it. For a DOE FIRE project on EUROFER97 steel, we want to predict the <b>ductility and yield strength</b> of each printed sample from those recordings. On a multi-hour build, cutting the audio into layers and locating every sample both have to be automatic before any modeling starts.</p>
 
 <div class="figure"><img src="../../assets/img/projects/lpbf_spectrogram.jpg" alt="Spectrogram of LPBF chamber audio for one layer"><figcaption>Chamber microphone spectrogram for a single layer, after cleaning.</figcaption></div>
 
-<h3>What I built</h3>
+<p>The obvious approaches failed first. RMS and watchdog methods found 415 to 3,039 layer boundaries on a build that has 209. Template matching on the recoater sound, after acoustic equalization, found all 209.</p>
+
+<h3>What else I built</h3>
 <ul>
-<li>Found all 209 layers in a 5-hour build by template matching on the recoater sound, after acoustic equalization. Earlier RMS and watchdog methods produced 415 to 3,039 false layer boundaries on the same recording.</li>
 <li>Built a laser-off detector for the chamber video that finds 95 laser-off intervals in about 620,000 frames, in roughly 2.5 minutes on a laptop. It gives an independent check on the audio timeline.</li>
 <li>Mapped the build plate with a homography so each sound can be tied to the sample being printed. It recovers 331 of the 353 sample positions in the camera frames.</li>
 <li>Packaged the audio and video sync into a tool, and used it to cut the build audio into clips for 151 samples.</li>
@@ -214,9 +213,9 @@ RESEARCH = [
         "title": "Acoustic Process Monitoring in Directed Energy Deposition",
         "sub": "Purdue LAMM · Summer 2026",
         "img": "assets/img/projects/ded_spectrogram.jpg",
-        "blurb": "Separating what the laser, the powder feed, and the motion system each sound like. A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.",
+        "blurb": "What do the laser, the powder feed, and the motion system each sound like? A 7–8.5 kHz burst shows up in laser-on runs and not in the laser-off control, so it may belong to the laser itself.",
         "tags": ["acoustics", "DED", "synchronization"],
-        "meta": "Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · Research intern",
+        "meta": "Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · Research intern",
         "body": """
 <p>A directed energy deposition (DED) machine is loud, and most of that noise has nothing to do with the melt pool. So the first job was to work out which subsystem makes which sound.</p>
 
@@ -238,9 +237,9 @@ RESEARCH = [
         "title": "Geometry-Based Surround-View Camera Calibration",
         "sub": "Purdue LAMM · Summer 2026",
         "img": "assets/img/projects/calib_grid.jpg",
-        "blurb": "Calibrating commercial-vehicle fisheye cameras without printed targets, using the vehicle's own body edge. Median roll error of 1.21–1.68° across 232 real camera views.",
+        "blurb": "Fisheye cameras on trucks and buses, calibrated without printed targets by using the vehicle's own body edge. Median roll error of 1.21–1.68° across 232 real camera views.",
         "tags": ["computer vision", "calibration", "OpenCV", "C++"],
-        "meta": "Purdue University, Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · with Miratek and Hyundai Translead",
+        "meta": "Laboratory for Advanced Multiscale Manufacturing · Prof. Martin Jun · with Miratek and Hyundai Translead",
         "body": """
 <p>Surround-view systems stitch four fisheye cameras into a single bird's-eye view. If one camera is slightly rotated, the seams tear. Factory calibration uses printed targets. The goal here was to calibrate without them, so a truck or bus can keep itself calibrated after it leaves the factory.</p>
 
@@ -266,7 +265,7 @@ RESEARCH = [
         "img": "assets/img/projects/ehd_fl.jpg",
         "blurb": "Predicting printed line width across eight printing systems without pooling their data. A model that scores R² = 0.983 at home can go negative on someone else's printer.",
         "tags": ["federated learning", "XGBoost", "additive manufacturing"],
-        "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · with Pengyu Zhang and Prof. Hantang Qin · <a href=\"https://doi.org/10.1016/j.mfglet.2026.08.036\">Paper (DOI)</a>",
+        "meta": "with Pengyu Zhang and Prof. Hantang Qin · <a href=\"https://doi.org/10.1016/j.mfglet.2026.08.036\">Paper (DOI)</a>",
         "body": """
 <p>Electrohydrodynamic (EHD) inkjet printing uses an electric field to pull very fine lines of ink out of a nozzle. How wide the line comes out depends on voltage, frequency, duty ratio, standoff distance, and on the particular machine and room. Each lab has its own data and usually can't share it. Federated learning lets every lab train locally and share only model updates.</p>
 
@@ -292,7 +291,7 @@ RESEARCH = [
         "img": "assets/img/projects/defect_poster.jpg",
         "blurb": "Choosing 900 of 25,000 production images to label, pseudo-labeling the rest (93.4% of defect regions located), and training a Faster R-CNN detector.",
         "tags": ["object detection", "pseudo-labeling", "Faster R-CNN"],
-        "meta": "UW–Madison, Flexible Electronics &amp; Additive Printing Lab · co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin",
+        "meta": "Co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin",
         "body": """
 <p>An industry partner had about 25,000 unlabeled images of perforated material and needed defects found and classified automatically. Hand-labeling all of them was not an option, so most of the work went into deciding <i>which</i> images to label and how to label the rest automatically.</p>
 
@@ -304,7 +303,8 @@ RESEARCH = [
 <li>Co-wrote the sampling and pseudo-labeling methods for the manuscript, and evaluated the adaptive-thresholding pseudo-labeler with component ablations and a six-parameter sensitivity analysis.</li>
 <li>Under a center-based localization metric, the pseudo-labeler located <b>93.4% of 852 regions</b> across 213 images with 18 false boxes, and stayed at 92–95% across every sensitivity setting.</li>
 <li>Designed that center-based metric after finding that over-padded ground-truth boxes made IoU@0.5 penalize detections that were actually correct.</li>
-<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge, then reproduced it in Detectron2 (AP 85.0, AP50 97.6 on 178 validation images).</li>
+<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge.</li>
+<li>Reproduced the detector later in Detectron2, reaching AP 85.0 and AP50 97.6 on 178 validation images.</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/defect_flow.jpg" alt="Adaptive thresholding pseudo-label flow"><figcaption>The pseudo-labeling flow: dual-stage detector, geometric filter, dot association, NMS, auto pseudo-label.</figcaption></div>
@@ -319,7 +319,7 @@ BUILDS = [
     {"title": "RTOS (Real to Sim)", "icon": "fa-solid fa-robot", "sub": "Co-founder &amp; COO · startup · Oct 2026 to present",
      "text": "Simulates multi-vendor robot teams on a client's own factory floor before they buy. I built the industrial-engineering decision engine, which narrowed 1,219 robot-cell designs to 3.",
      "tags": ["CP-SAT", "MILP", "SimPy"], "url": "https://www.rltosim.com/"},
-    {"title": "Enveda CASMI 2026", "icon": "fa-solid fa-flask", "sub": "Kaggle · 5,300+ teams · Sep 2026 to present",
+    {"title": "Enveda CASMI 2026", "icon": "fa-solid fa-flask", "sub": "Kaggle competition · Sep 2026 to present",
      "text": "Identifying molecules from MS/MS mass spectra. I built a spectrum-to-structure retrieval pipeline, owned the team's DreaMS branch, and audited the reproducibility of every external model we used.",
      "tags": ["LightGBM", "ranking", "PyTorch"], "url": ""},
     {"title": "Incident Copilot", "img": "assets/img/projects/build_incident.jpg", "icon": "fa-solid fa-life-ring", "sub": "1st place · UW–Madison LikeLion Hackathon 2026",
@@ -396,18 +396,18 @@ JOURNEY = [
      'We also won 2nd place at the IEOM capstone competition.', 4.28),
     (2026.45, 'm', 'Jun 2026', 'West Lafayette, IN', 'Research internship at Purdue',
      'I started a summer research internship at Purdue with Prof. Martin Jun.', 4.62),
-    (2026.5, 't', 'Summer 2026', 'West Lafayette, IN', 'Laser invisible in band energy',
+    (2026.5, 't', 'Summer 2026', 'West Lafayette, IN', 'The laser didn\'t show up in band energy',
      'I found a 7–8.5 kHz burst that shows up when the laser turns on and not in the laser-off run.', 4.25),
     (2026.6, 'm', 'Aug 2026', 'Madison, WI', 'B.S., ranked 1st of 139',
      '', 5.56),
     (2026.68, 'm', 'Sep 2026', 'Madison, WI', 'Started M.S. and led the FIRE acoustic team',
      'We monitor laser powder bed fusion builds with audio and video for a DOE project.', 6.34),
-    (2026.76, 't', 'Oct 2026', 'Madison, WI', '415–3,039 false layer boundaries',
-     'Template matching on the recoater sound found the correct 209 layers.', 6.0),
+    (2026.76, 't', 'Oct 2026', 'Madison, WI', 'Hundreds of false layer boundaries',
+     'Earlier methods found 415 to 3,039 boundaries. Template matching on the recoater sound found the correct 209 layers.', 6.0),
     (2026.79, 'm', 'Oct 2026', 'Madison, WI', 'Co-founded RTOS',
      'A 4-person startup that turns one site video into a robot-ready digital twin for pre-deployment testing.', 6.9),
-    (2026.82, 't', 'Fall 2026', 'Madison, WI', 'Acoustic-only density model at R² 0.33',
-     'Adding process parameters as a middle step raised it to R² 0.63.', 6.6),
+    (2026.82, 't', 'Fall 2026', 'Madison, WI', 'Sound alone wasn\'t enough for density',
+     'An acoustic-only density model reached R² 0.33. Adding process parameters as a middle step raised it to R² 0.63.', 6.6),
     (2026.88, 'm', 'Nov 2026', 'Madison, WI', 'NAMRC 55 and IISE 2027 submissions',
      "I'm applying to Ph.D. programs for Fall 2027.", 9.4),
     (2027.67, 'n', 'Fall 2027', '?', 'Ph.D., Fall 2027',
@@ -502,7 +502,8 @@ def journey_html():
     legend = ('<span class="jg-key"><i class="jg-k-m"></i>milestone</span>'
               '<span class="jg-key"><i class="jg-k-t"></i>plot twist</span>'
               '<span class="jg-key"><i class="jg-k-u"></i>turning point</span>')
-    return f"""<div class="journey" data-start="{len(JOURNEY) - 2}">
+    start = next(i for i, j in enumerate(JOURNEY) if j[1] == "u")
+    return f"""<div class="journey" data-start="{start}">
 {svg}
 <div class="jg-card" aria-live="polite">
 <div class="jg-meta"><span class="jg-date"></span><span class="jg-kind"></span></div>
@@ -539,7 +540,8 @@ CV_SECTIONS = [
         ("", "", "Multimodal data analysis, machine learning, in-situ process monitoring, federated learning", []),
     ]),
     ("Education", [
-        ("University of Wisconsin–Madison", "Sep 2026 – May 2027 (expected)", "M.S., Industrial &amp; Systems Engineering · Advisor: Prof. Hantang Qin · GPA 3.91/4.0 · Visiting International Student, Industrial &amp; Systems Engineering, Sep 2025 – May 2026", []),
+        ("University of Wisconsin–Madison", "Sep 2026 – May 2027 (expected)", "M.S., Industrial &amp; Systems Engineering · Advisor: Prof. Hantang Qin · GPA 3.91/4.0", []),
+        ("University of Wisconsin–Madison", "Sep 2025 – May 2026", "Visiting International Student, Industrial &amp; Systems Engineering", []),
         ("Ajou University, Suwon, South Korea", "Mar 2023 – Aug 2026", "B.S., Industrial Engineering · Advisor: Prof. Jooyeon Lee · GPA 4.26/4.5 · Class rank 1/139", []),
     ]),
     ("Publications", [
@@ -556,21 +558,21 @@ CV_SECTIONS = [
     ]),
     ("Research Experience", [
         ("FEAP Lab, UW–Madison", "Sep 2026 – present", "Team Lead, Multimodal Process Monitoring for Metal AM · Advisor: Prof. Hantang Qin",
-         ["Lead the FIRE MBSE TG3 acoustic team: audio and video monitoring of LPBF builds to predict per-sample ductility and yield strength (DOE FIRE project)",
+         ["Lead the acoustic team on a DOE FIRE project, monitoring LPBF builds with audio and video to predict per-sample ductility and yield strength",
           "Segmented 209 layers from 5 hours of build audio with acoustic equalization and NCC template matching, replacing approaches that produced 415–3,039 false layer boundaries",
           "Video laser-off detector that recovers 95 laser-off intervals from about 620k frames in about 2.5 minutes on a laptop",
           "Homography-based part map that recovers 331 of 353 build-plate sample positions (median error 1.05 px across 16 frames)",
           "Audio–video synchronization tool, used to split the build audio into part-level clips for 151 samples",
-          "First acoustic baselines: laser power recovered at R² 0.96–0.97; a two-stage acoustic → process → density model reaches R² 0.63 vs. 0.33 for acoustic-only"]),
+          "Ran the first acoustic baselines. Laser power recovered at R² 0.96–0.97, and a two-stage acoustic, process, density model reaches R² 0.63 against 0.33 for acoustic-only"]),
         ("Laboratory for Advanced Multiscale Manufacturing, Purdue University", "Jun – Aug 2026", "Research Intern · Advisor: Prof. Martin Jun",
-         ["Acoustic monitoring for directed energy deposition: synced audio, video, and machine logs (0.17 s residual) and recovered a laser-linked 7–8.5 kHz burst over 45 laser-on edges (≈6σ)",
-          "Targetless surround-view camera calibration with Miratek and Hyundai Translead: median roll error of 1.21–1.68° across 232 camera views; worst case cut from 26.8° to 19.2°"]),
+         ["Synced audio, video, and machine logs for directed energy deposition (0.17 s residual) and found a laser-linked 7–8.5 kHz burst over 45 laser-on edges (about 6σ)",
+          "Calibrated surround-view cameras without targets, with Miratek and Hyundai Translead. Median roll error of 1.21–1.68° across 232 camera views, worst case cut from 26.8° to 19.2°"]),
         ("Department of Industrial &amp; Systems Engineering, UW–Madison", "Jan – May 2026", "Independent Study · Advisor: Prof. Kaibo Liu · Mentor: Ying Fu",
-         ["Federated learning for bandwidth-constrained remaining-useful-life prediction: extended dynamic sensor selection with a LoRA-based learning channel on a GRU backbone and staleness-aware asynchronous aggregation",
-          "Federated benchmarks on NASA C-MAPSS (FD001–FD004): FedAvg, FedProx, two-tier hierarchical FL, and a LoRA rank ablation"]),
+         ["Extended dynamic sensor selection for bandwidth-constrained remaining-useful-life prediction, with a LoRA-based learning channel on a GRU backbone and staleness-aware asynchronous aggregation",
+          "Benchmarked FedAvg, FedProx, two-tier hierarchical FL, and a LoRA rank ablation on NASA C-MAPSS (FD001–FD004)"]),
         ("FEAP Lab, UW–Madison", "Sep 2025 – May 2026", "Research Assistant · Advisor: Prof. Hantang Qin",
-         ["Federated learning for EHD inkjet printing: per-client XGBoost baselines for 8 printing systems (1,185 runs); the best single-client model (R² 0.983 at home) falls below zero R² on 4 of 8 clients",
-          "Industrial surface defect detection: pseudo-labeler with 93.4% region localization, 900 of 25,000 images selected for labeling, and a Faster R-CNN detector at AP50 96.8% (3rd of 33 teams, IISE QCRE Data Challenge)"]),
+         ["Built per-client XGBoost baselines for federated learning in EHD inkjet printing (8 printing systems, 1,185 runs). The best single-client model (R² 0.983 at home) falls below zero R² on 4 of 8 clients",
+          "Co-developed a defect-detection pipeline: a pseudo-labeler with 93.4% region localization, 900 of 25,000 images selected for labeling, and a Faster R-CNN detector at AP50 96.8% (3rd of 33 teams, IISE QCRE Data Challenge)"]),
         ("New Industrial Convergence R&amp;D Lab, Ajou University", "Mar 2023 – Aug 2025", "Undergraduate Research Intern · Advisor: Prof. Jooyeon Lee",
          ["Anomaly detection on solar-panel power-electronics telemetry with Korea Midland Power (KOMIPO) and Kernelog",
           "API-based data acquisition for solar-panel digital twins",
@@ -640,7 +642,7 @@ def esc(s):
 
 
 def social(p):
-    return f"""<div class="social-icons">
+    return f"""<div class="social-icons header-links">
 <a href="mailto:{SITE['email']}" title="email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
 <a href="{SITE['scholar']}" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
 <a href="{SITE['github']}" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -654,9 +656,7 @@ def page(title, active, p, body, description="", path="", head_extra=""):
     nav = "\n".join(
         f'<li><a href="{p}{href}"{act if name == active else ""}>{name}</a></li>' for name, href in NAV
     )
-    left = social(p) if active == "About" else (
-        f'<a class="navbar-brand" href="{p}"><span class="first">{SITE["first"]}</span> {SITE["last"]}</a>'
-    )
+    left = f'<a class="navbar-brand" href="{p}">{SITE["first"]} {SITE["last"]}</a>'
     full_title = f"{SITE['first']} {SITE['last']}" if active == "About" else f"{title} | {SITE['first']} {SITE['last']}"
     desc = description or "Joanne Yun: M.S. student in Industrial & Systems Engineering at UW–Madison (May 2027) working on machine learning for manufacturing and acoustic process monitoring. Applying to Ph.D. programs for Fall 2027."
     return f"""<!doctype html>
@@ -678,7 +678,7 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23c5050c%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>JY</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
 <link rel="stylesheet" href="{p}assets/css/main.css?v={asset_version('assets/css/main.css')}">
@@ -723,12 +723,12 @@ def authors_html(authors):
 def pub_item(pub, p):
     links = []
     if pub["abstract"]:
-        links.append(f'<button data-toggle="abs-{pub["key"]}">Abs</button>')
+        links.append(f'<button data-toggle="abs-{pub["key"]}">abstract</button>')
     for label, href in pub["links"]:
         h = href if href.startswith("http") else p + href
-        links.append(f'<a href="{h}">{label}</a>')
+        links.append(f'<a href="{h}">{label if label == "DOI" else label.lower()}</a>')
     if pub["bibtex"]:
-        links.append(f'<button data-toggle="bib-{pub["key"]}">Bib</button>')
+        links.append(f'<button data-toggle="bib-{pub["key"]}">bibtex</button>')
     thumb = ""
     award = f'<div class="award">{pub["award"]}</div>' if pub["award"] else ""
     date = (f", {pub['date']}" if pub["venue"] else pub["date"]) if pub["date"] and pub["date"] not in pub["venue"] else ""
@@ -793,8 +793,9 @@ def build_about():
     selected = "\n".join(pub_item(x, p) for x in PUBS if x["selected"])
     body = f"""
 <div class="post-header">
-<h1 class="post-title"><span class="first">{SITE['first']}</span> {SITE['last']}</h1>
-<p class="post-description">Junghyun Yun · M.S. student, Industrial &amp; Systems Engineering, UW–Madison</p>
+<h1 class="post-title">{SITE['first']} {SITE['last']}</h1>
+<p class="post-description">Junghyun (Joanne) Yun · M.S. student in Industrial &amp; Systems Engineering, UW–Madison</p>
+{social("")}
 </div>
 <article class="clearfix">
 <div class="profile">
@@ -804,13 +805,13 @@ def build_about():
 <div class="about-text">{ABOUT_HTML}</div>
 </article>
 
+<h2 class="section-title">My life graph</h2>
+<p class="post-description">Tap or click a point, or use the arrows.</p>
+{journey_html()}
+
 <h2 class="section-title">Selected publications</h2>
 <ol class="bibliography">{selected}</ol>
 <p class="more"><a href="publications/">All publications</a></p>
-
-<h2 class="section-title">My life graph</h2>
-<p class="post-description">Click a point or use the arrows.</p>
-{journey_html()}
 
 <h2 class="section-title">Skills</h2>
 {skills_html()}
@@ -881,9 +882,8 @@ def build_projects():
         body = f"""
 <div class="post-header">
 <h1 class="post-title">{r['title']}</h1>
-<p class="post-description">{r['sub']}</p>
+<p class="post-description">{r['sub']} · {r['meta']}</p>
 </div>
-<p class="project-meta">{r['meta']}</p>
 <div class="content">{r['body']}</div>
 <a class="back-link" href="../">All projects</a>
 """
