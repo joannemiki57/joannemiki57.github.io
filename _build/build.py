@@ -43,6 +43,8 @@ NEWS = [
     ("Nov 2026", 'Our perforation defect paper is under review at NAMRC 55, and an abstract on vision-language monitoring for micro- and nano-manufacturing was submitted to the IISE Annual Conference 2027. See <a href="publications/">publications</a>.'),
     ("Sep 2026", 'Leading the acoustic team on a DOE FIRE project, monitoring <a href="projects/lpbf-acoustics/">laser powder bed fusion builds with sound and video</a> to predict ductility and yield strength of each printed sample.'),
     ("Sep 2026", "Started my M.S. in Industrial &amp; Systems Engineering at UW–Madison, continuing in Prof. Hantang Qin's FEAP Lab. I'm also the reader and grader for ISyE 320 (Simulation and Probabilistic Modeling) this fall."),
+    ("Oct 2026", "Toured the SHINE FLARE neutron irradiation facility with the DOE FIRE collaboration.",
+     [("shine_flare.jpg", "At the SHINE FLARE facility with the FIRE collaboration")]),
     ("Sep 2026", "Went to the Quantum World Congress in Washington, D.C. with our NSF I-Corps Quantum+X team."),
     ("Aug 2026", "Presented our perforation defect detection work at UKC 2026, the US-Korea Conference on Science, Technology, and Entrepreneurship, in Orlando.",
      [("ukc2026.jpg", "UKC 2026 in Orlando")]),
