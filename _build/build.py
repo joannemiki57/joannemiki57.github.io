@@ -24,7 +24,7 @@ SITE = {
     "github": "https://github.com/joannemiki57",
     "linkedin": "https://www.linkedin.com/in/joannejyun/",
     "cv_pdf": "assets/pdf/Joanne_Yun_CV.pdf",
-    "updated": "November 18, 2026",
+    "updated": "November 30, 2026",
     "url": "https://joannemiki57.github.io/",
 }
 
@@ -599,6 +599,7 @@ CV_SECTIONS = [
         ("Co-Entrepreneurial Lead, NSF I-Corps BOOST, Great Lakes Regional Hub", "Jun – Aug 2026", "", []),
     ]),
     ("Teaching", [
+        ("Incoming Teaching Assistant, ISyE 312 Data Management and Analysis", "Spring 2027", "UW–Madison", []),
         ("Reader and Grader, ISyE 320 Simulation and Probabilistic Modeling", "Sep 2026 – present", "UW–Madison · Prof. Qiaomin Xie",
          ["Sole grader for 80+ students, grading homework and giving feedback"]),
         ("Teaching Assistant, KIAT Data Analytics Program", "Jun – Aug 2026", "Purdue University · Prof. Martin Jun",
