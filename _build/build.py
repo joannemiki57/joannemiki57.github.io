@@ -51,9 +51,10 @@ NEWS = [
     ("Sep 2026", "Co-Technical Lead for NSF I-Corps Quantum+X, interviewing people in the quantum industry about how quantum technology could support an LLM for fusion research."),
     ("Jun 2026", 'Our paper <a href="publications/">“Federated Learning-Based Regression Framework to Predict Printed Line Width in Electrohydrodynamic Inkjet Printing”</a> was presented at NAMRC 54 (MSEC 2026) at Penn State and published in <i>Manufacturing Letters</i>. I went with the Purdue LAMM group!',
      [("msec2026.jpg", "With the Purdue LAMM group at MSEC 2026")]),
-    ("Jun 2026", 'Our perforation defect detection work won 2nd Place at the IEOM Senior Capstone Design Competition in Milwaukee, after placing 3rd of 33 teams in the IISE QCRE Data Challenge.'),
+    ("Jun 2026", 'Our perforation defect detection poster won 2nd Place at the IEOM Senior Capstone Design Competition in Milwaukee.'),
     ("Jun 2026", 'Started a summer research internship at Purdue LAMM with Prof. Martin Jun, working on <a href="projects/ded-acoustics/">acoustic monitoring for directed energy deposition</a> and <a href="projects/svm-calibration/">surround-view camera calibration</a>. I also led Python labs for the KIAT Data Analytics Program.'),
     ("Jun 2026", "Co-Entrepreneurial Lead for NSF I-Corps BOOST, interviewing people in nuclear operations about how they manage knowledge."),
+    ("May 2026", "Our team placed 3rd of 33 teams in the IISE QCRE Data Challenge."),
     ("Mar 2026", "Went to the KSEA Midwest Regional Conference in Chicago."),
     ("Apr 2026", "Presented my research proposal on federated learning for bandwidth-constrained remaining-useful-life prediction, from an independent study with Prof. Kaibo Liu (Jan–May 2026)."),
     ("Apr 2026", '<a href="https://github.com/joannemiki57/IncidentCopilot">Incident Copilot</a> won 1st Place at the UW–Madison LikeLion Hackathon, and <a href="https://github.com/joannemiki57/Polaris">Polaris</a> was a finalist at the UW–Madison Cursor Hackathon.'),
@@ -299,7 +300,7 @@ RESEARCH = [
         "title": "Perforation Defect Detection for Industrial Inspection",
         "sub": "UW–Madison FEAP Lab · 2025–2026",
         "img": "assets/img/projects/defect_classes.jpg",
-        "blurb": "We labeled 900 of 25,000 images instead of all of them, and still placed 3rd of 33 teams.",
+        "blurb": "We labeled 900 of 25,000 images instead of all of them.",
         "tags": ["object detection", "pseudo-labeling", "Faster R-CNN"],
         "meta": "Co-led with postdoctoral researcher Hasnaa Ouidadi · Prof. Hantang Qin",
         "body": """
@@ -313,7 +314,7 @@ RESEARCH = [
 <li>Co-wrote the sampling and pseudo-labeling methods for the manuscript, and evaluated the adaptive-thresholding pseudo-labeler with component ablations and a six-parameter sensitivity analysis.</li>
 <li>Under a center-based localization metric, the pseudo-labeler located <b>93.4% of 852 regions</b> across 213 images with 18 false boxes, and stayed at 92–95% across every sensitivity setting.</li>
 <li>Designed that center-based metric after finding that over-padded ground-truth boxes made IoU@0.5 penalize detections that were actually correct.</li>
-<li>Trained a Faster R-CNN detector (AP50 96.8%) for the IISE QCRE Data Challenge, where we placed 3rd of 33 teams.</li>
+<li>Trained a Faster R-CNN detector (AP50 96.8%).</li>
 </ul>
 
 <div class="figure"><img src="../../assets/img/projects/defect_classes.jpg" alt="Four perforation region classes"><figcaption>The four region classes: (a) non-defective, (b) missing, (c) touching, (d) out-of-bounds.</figcaption></div>
@@ -398,9 +399,9 @@ JOURNEY = [
     (2026.25, 'm', 'Apr 2026', 'Madison, WI', '1st Place, UW–Madison LikeLion Hackathon',
      'Our team built Incident Copilot, an AI incident-response tool, in one day.', 3.29),
     (2026.35, 'm', 'May 2026', 'Madison, WI', '3rd of 33, IISE QCRE Data Challenge',
-     'Our defect detection model reached AP50 96.8.', 3.75),
+     'Competed with my lab teammates during my first year at UW–Madison.', 3.75),
     (2026.42, 'm', 'Jun 2026', 'Milwaukee, WI', 'First papers at NAMRC 54 and IEOM',
-     'We also won 2nd Place at the IEOM capstone competition.', 4.28),
+     'Our poster won 2nd Place at the IEOM capstone competition.', 4.28),
     (2026.45, 'm', 'Jun 2026', 'West Lafayette, IN', 'Research internship at Purdue',
      'I started a summer research internship at Purdue with Prof. Martin Jun.', 4.62),
     (2026.5, 't', 'Summer 2026', 'West Lafayette, IN', 'The laser didn\'t show up in band energy',
@@ -572,7 +573,7 @@ CV_SECTIONS = [
           "Built federated benchmarks on NASA C-MAPSS FD001–FD004, including FedAvg, FedProx, hierarchical FL, and a LoRA rank ablation"]),
         ("FEAP Lab, UW–Madison", "Sep 2025 – May 2026", "Research Assistant · Prof. Hantang Qin",
          ["Built XGBoost baselines and the data pipeline for 8 EHD printing systems (1,185 runs) and showed the best single-client model falls below zero R² on 4 of 8 clients, which motivated federated training",
-          "Co-developed an adaptive-thresholding pseudo-labeler (93.4% localization) and selected 900 of 25,000 images for labeling, placing 3rd of 33 teams at the IISE QCRE Data Challenge 2026",
+          "Co-developed an adaptive-thresholding pseudo-labeler (93.4% localization) and selected 900 of 25,000 images for labeling",
           "Rebuilt the lost detection pipeline in Detectron2 (AP50 97.6) and designed a center-based metric after finding that over-padded boxes made IoU penalize accurate detections"]),
         ("New Industrial Convergence R&amp;D Lab, Ajou University", "Mar 2023 – Aug 2025", "Undergraduate Research Intern · Prof. Jooyeon Lee",
          ["Developed anomaly detection on solar panel telemetry in a funded project with KOMIPO and Kernelog, and built API data pipelines for digital-twin monitoring",
