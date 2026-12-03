@@ -870,7 +870,14 @@ def build_about():
 <h2 class="section-title">Watching</h2>
 {movies_html()}
 
-<div class="visit" aria-live="off"><span class="visit-label">Your visit</span><span><b id="v-time">0s</b> on this page</span><span id="v-count-wrap" hidden><b id="v-count"></b> <span id="v-count-word">visitors</span> this month</span></div>
+<div class="visit" aria-live="off"><span class="visit-label">Your visit</span><span><b id="v-time">0s</b> on this page</span></div>
+<div class="vgraph" hidden>
+<div class="vg-head"><b id="vg-total">0</b> <span id="vg-word">visitors</span> in the last year</div>
+<div class="vg-box">
+<div class="vg-scroll"><div class="vg-inner"><div class="vg-months"></div><div class="vg-body"><div class="vg-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="vg-grid"></div></div></div></div>
+<div class="vg-foot"><span><b id="v-count">0</b> this month</span><span class="vg-legend">Less <i class="vl0"></i><i class="vl1"></i><i class="vl2"></i><i class="vl3"></i><i class="vl4"></i> More</span></div>
+</div>
+</div>
 """
     write("index.html", page("about", "About", p, body, head_extra=person_schema()))
 

@@ -101,31 +101,87 @@
       }
     });
 
-    // "Your visit": time on page, plus this month's visitor count (each browser counted once a month).
+    // "Your visit": time on this page.
     var vt = document.getElementById("v-time");
     if (vt) {
       var t0 = Date.now();
       var fmt = function (s) { var m = Math.floor(s / 60); return m ? m + "m " + (s % 60) + "s" : s + "s"; };
       setInterval(function () { vt.textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 1000);
     }
-    var vc = document.getElementById("v-count"), vcw = document.getElementById("v-count-wrap");
-    if (vc && vcw && window.fetch) {
-      var now = new Date();
-      var month = now.getUTCFullYear() + "-" + ("0" + (now.getUTCMonth() + 1)).slice(-2);
-      var seen = false;
-      try { seen = localStorage.getItem("counted") === month; } catch (e) {}
-      var base = "https://abacus.jasoncameron.dev/";
-      fetch(base + (seen ? "get" : "hit") + "/joannemiki57-site/visitors-" + month)
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (typeof d.value !== "number" || d.value < 1) return;
-          vc.textContent = d.value.toLocaleString("en-US");
-          var w = document.getElementById("v-count-word");
-          if (w) w.textContent = d.value === 1 ? "visitor" : "visitors";
-          vcw.hidden = false;
-          if (!seen) { try { localStorage.setItem("counted", month); } catch (e) {} }
-        })
-        .catch(function () {});
+    // Visitor graph, drawn like a GitHub contribution calendar.
+    // Each browser is counted once a day and once a month (free counter at abacus.jasoncameron.dev).
+    var graph = document.querySelector(".vgraph");
+    if (graph && window.fetch) {
+      var API = "https://abacus.jasoncameron.dev/", NS = "joannemiki57-site";
+      var LAUNCH = "2026-12-03";
+      var DAY = 864e5;
+      var iso = function (d) { return d.toISOString().slice(0, 10); };
+      var today = new Date(); today = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+      var todayKey = iso(today), monthKey = todayKey.slice(0, 7);
+      var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      };
+      var count = function (verb, key) {
+        return fetch(API + verb + "/" + NS + "/" + key)
+          .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+          .then(function (d) { return typeof d.value === "number" && d.value > 0 ? d.value : 0; })
+          .catch(function () { return 0; });
+      };
+
+      // Squares: 53 weeks ending this week, rows Sunday to Saturday.
+      var start = new Date(today.getTime() - (52 * 7 + today.getUTCDay()) * DAY);
+      var grid = graph.querySelector(".vg-grid"), monthsRow = graph.querySelector(".vg-months");
+      var cells = {}, names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var lastMonth = -1;
+      for (var w = 0; w < 53; w++) {
+        var col = document.createElement("div"); col.className = "vg-week";
+        for (var d = 0; d < 7; d++) {
+          var day = new Date(start.getTime() + (w * 7 + d) * DAY);
+          var cell = document.createElement("i");
+          if (day > today) { cell.className = "vg-future"; }
+          else { cell.className = "vl0"; cells[iso(day)] = cell; cell.title = "No visitors on " + names[day.getUTCMonth()] + " " + day.getUTCDate(); }
+          col.appendChild(cell);
+          if (d === 0 && day.getUTCMonth() !== lastMonth && day.getUTCDate() <= 7) {
+            var m = document.createElement("span"); m.textContent = names[day.getUTCMonth()];
+            m.style.gridColumnStart = w + 1; monthsRow.appendChild(m); lastMonth = day.getUTCMonth();
+          }
+        }
+        grid.appendChild(col);
+      }
+
+      // Today and this month are hit once per browser; earlier days are read (and cached once over).
+      var jobs = [];
+      var hitDay = store.get("counted-day") !== todayKey, hitMonth = store.get("counted") !== monthKey;
+      jobs.push(count(hitDay ? "hit" : "get", "day-" + todayKey).then(function (v) { if (hitDay && v) store.set("counted-day", todayKey); return [todayKey, v]; }));
+      var monthJob = count(hitMonth ? "hit" : "get", "visitors-" + monthKey).then(function (v) { if (hitMonth && v) store.set("counted", monthKey); return v; });
+      var past = [];
+      for (var t = Math.max(start.getTime(), Date.parse(LAUNCH)); t < today.getTime(); t += DAY) past.push(iso(new Date(t)));
+      var i = 0, results = [];
+      var worker = function () {
+        if (i >= past.length) return Promise.resolve();
+        var k = past[i++], cached = store.get("vday:" + k);
+        var p = cached !== null ? Promise.resolve(+cached) : count("get", "day-" + k).then(function (v) { store.set("vday:" + k, v); return v; });
+        return p.then(function (v) { results.push([k, v]); return worker(); });
+      };
+      var pool = [];
+      for (var n = 0; n < 6; n++) pool.push(worker());
+      Promise.all([Promise.all(jobs), monthJob, Promise.all(pool)]).then(function (out) {
+        var all = results.concat(out[0]), total = 0, max = 0;
+        all.forEach(function (r) { total += r[1]; if (r[1] > max) max = r[1]; });
+        all.forEach(function (r) {
+          var c = cells[r[0]]; if (!c || !r[1]) return;
+          c.className = "vl" + Math.min(4, Math.ceil(4 * r[1] / max));
+          var dt = new Date(r[0] + "T00:00:00Z");
+          c.title = r[1] + (r[1] === 1 ? " visitor on " : " visitors on ") + names[dt.getUTCMonth()] + " " + dt.getUTCDate();
+        });
+        if (!total && !out[1]) return;
+        graph.querySelector("#vg-total").textContent = total.toLocaleString("en-US");
+        graph.querySelector("#vg-word").textContent = total === 1 ? "visitor" : "visitors";
+        graph.querySelector("#v-count").textContent = out[1].toLocaleString("en-US");
+        graph.hidden = false;
+        var sc = graph.querySelector(".vg-scroll"); sc.scrollLeft = sc.scrollWidth;
+      });
     }
 
     // Click a figure, poster, or photo to see it full size.
