@@ -677,7 +677,8 @@ def page(title, active, p, body, description="", path="", head_extra=""):
 <meta property="og:image" content="{SITE['url']}assets/img/prof_pic.jpg">
 <meta name="twitter:card" content="summary">
 {head_extra}
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23c5050c%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>JY</text></svg>">
+<link rel="icon" type="image/png" href="{p}assets/img/favicon.png?v={asset_version('assets/img/favicon.png')}">
+<link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
