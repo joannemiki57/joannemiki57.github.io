@@ -332,7 +332,7 @@ BUILDS = [
      "tags": ["LightGBM", "ranking", "PyTorch"], "url": ""},
     {"title": "Incident Copilot", "img": "assets/img/projects/build_incident.jpg", "icon": "fa-solid fa-life-ring", "sub": "1st Place · UW–Madison LikeLion Hackathon 2026",
      "text": "Raw server logs in, an action plan out, and a person approves every step. Built in one day.",
-     "tags": ["Next.js", "FastAPI", "SSE"], "url": "https://github.com/joannemiki57/IncidentCopilot"},
+     "tags": ["Log analysis", "Root cause", "Human-in-the-loop"], "url": "https://github.com/joannemiki57/IncidentCopilot"},
     {"title": "Polaris", "img": "assets/img/projects/build_polaris.jpg", "icon": "fa-solid fa-diagram-project", "sub": "Finalist · UW–Madison Cursor Hackathon 2026",
      "text": "Type a research question and get a knowledge graph built from real papers, then chat with them.",
      "tags": ["React", "TypeScript", "Gemini"], "url": "https://github.com/joannemiki57/Polaris"},
