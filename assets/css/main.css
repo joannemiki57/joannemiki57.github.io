@@ -698,3 +698,4 @@ h2.section-title, .content h3, .year-heading, .side-title,
 .visit { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--divider); font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .visit b { color: var(--text); font-weight: 500; }
 .visit-label { color: var(--text); font-weight: 500; }
+.movie-fav { font-size: 0.75rem; color: var(--theme); margin-top: -4px; }
