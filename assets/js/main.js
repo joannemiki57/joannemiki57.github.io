@@ -101,7 +101,7 @@
       }
     });
 
-    // "This visit": time on page, plus a visitor count (each browser is counted once).
+    // "Right now": time on page, plus this month's visitor count (each browser counted once a month).
     var vt = document.getElementById("v-time");
     if (vt) {
       var t0 = Date.now();
@@ -110,10 +110,12 @@
     }
     var vc = document.getElementById("v-count"), vcw = document.getElementById("v-count-wrap");
     if (vc && vcw && window.fetch) {
+      var now = new Date();
+      var month = now.getUTCFullYear() + "-" + ("0" + (now.getUTCMonth() + 1)).slice(-2);
       var seen = false;
-      try { seen = localStorage.getItem("counted") === "1"; } catch (e) {}
+      try { seen = localStorage.getItem("counted") === month; } catch (e) {}
       var base = "https://abacus.jasoncameron.dev/";
-      fetch(base + (seen ? "get" : "hit") + "/joannemiki57-site/visitors")
+      fetch(base + (seen ? "get" : "hit") + "/joannemiki57-site/visitors-" + month)
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (typeof d.value !== "number" || d.value < 1) return;
@@ -121,7 +123,7 @@
           var w = document.getElementById("v-count-word");
           if (w) w.textContent = d.value === 1 ? "visitor" : "visitors";
           vcw.hidden = false;
-          if (!seen) { try { localStorage.setItem("counted", "1"); } catch (e) {} }
+          if (!seen) { try { localStorage.setItem("counted", month); } catch (e) {} }
         })
         .catch(function () {});
     }
