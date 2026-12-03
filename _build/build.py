@@ -517,25 +517,17 @@ def journey_html():
 </div>"""
 
 
-# Movies: the ones I reviewed well first, then my all-time favorites, then my other top ratings.
+# Movies I liked most: reviewed well, favorites, and top ratings.
 # (imdb id, title, year, my rating out of 5 or "", favorite?, IMDb poster id or a full poster URL for the English release)
 MOVIES = [
     ("tt6710474", "Everything Everywhere All at Once", 2022, "5.0", False, "MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@"),
     ("tt1683526", "Detachment", 2011, "5.0", True, "MV5BMTM3NzQzMDA5Ml5BMl5BanBnXkFtZTcwODA5NTcyNw@@"),
     ("tt23736044", "Monster", 2023, "4.5", False, "https://a.ltrbxd.com/resized/film-poster/9/4/7/0/3/0/947030-monster-0-600-0-900-crop.jpg?v=9787f75532"),
-    ("tt17009710", "Anatomy of a Fall", 2023, "4.0", False, "MV5BYTk3MjFkZmQtMThiYi00N2JhLTk2YzItZTE5ZGUxZTIyZDVkXkEyXkFqcGc@"),
-    ("tt0291172", "The Son", 2002, "4.0", False, "MV5BNzFkMTE2OTEtOTM4Ny00YzZiLTkxYzEtNWQ3N2I5YTg1ZjRiXkEyXkFqcGc@"),
     ("tt2194499", "About Time", 2013, "", True, "MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@"),
     ("tt2948372", "Soul", 2020, "5.0", False, "MV5BZTZkYjA5MDEtMjY1ZC00ODk5LThjOTUtZDYxODEzYWNjMTU2XkEyXkFqcGc@"),
-    ("tt0120382", "The Truman Show", 1998, "5.0", False, "MV5BNzA3ZjZlNzYtMTdjMy00NjMzLTk5ZGYtMTkyYzNiOGM1YmM3XkEyXkFqcGc@"),
-    ("tt14039582", "Drive My Car", 2021, "5.0", False, "https://a.ltrbxd.com/resized/film-poster/6/7/9/2/9/1/679291-drive-my-car-0-600-0-900-crop.jpg?v=9e1f7c9f35"),
-    ("tt31711040", "Look Back", 2024, "5.0", False, "https://a.ltrbxd.com/resized/film-poster/1/1/2/7/6/6/9/1127669-look-back-0-600-0-900-crop.jpg?v=6a67407577"),
     ("tt30144839", "One Battle After Another", 2025, "4.5", False, "MV5BMzBkZmQ0NjMtNTZlMy00ZjdlLTg5ODUtYWFlNGM0YzE3MTg0XkEyXkFqcGc@"),
     ("tt12042730", "Project Hail Mary", 2026, "4.5", False, "MV5BNTkwNzJiYTctNzI3NC00NjE1LTlhYjktY2Q5MTdmMWFmNzcxXkEyXkFqcGc@"),
-    ("tt9586294", "Better Days", 2019, "4.5", False, "https://a.ltrbxd.com/resized/film-poster/5/0/4/2/3/5/504235-better-days-0-600-0-900-crop.jpg?v=f4808eb58f"),
-    ("tt10366460", "CODA", 2021, "4.5", False, "MV5BNzIzOTNjOTQtM2QzOC00NjFlLTljZDUtZmI4Yjg1YTkyMTBiXkEyXkFqcGc@"),
     ("tt2278388", "The Grand Budapest Hotel", 2014, "4.5", False, "MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@"),
-    ("tt0105323", "Scent of a Woman", 1992, "4.5", False, "MV5BNzc5ODg2NzMtYTQ4MS00MWFiLWI5NWMtNWNkODNmZjE0ZGVjXkEyXkFqcGc@"),
 ]
 
 
