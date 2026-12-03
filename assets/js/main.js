@@ -101,19 +101,29 @@
       }
     });
 
-    // "This visit": time on page and deepest scroll, measured only in this browser.
-    var vt = document.getElementById("v-time"), vs = document.getElementById("v-scroll");
-    if (vt && vs) {
-      var t0 = Date.now(), deepest = 0;
+    // "This visit": time on page, plus a visitor count (each browser is counted once).
+    var vt = document.getElementById("v-time");
+    if (vt) {
+      var t0 = Date.now();
       var fmt = function (s) { var m = Math.floor(s / 60); return m ? m + "m " + (s % 60) + "s" : s + "s"; };
-      var scroll = function () {
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = h > 0 ? Math.round(100 * window.scrollY / h) : 100;
-        if (pct > deepest) { deepest = Math.min(pct, 100); vs.textContent = deepest + "%"; }
-      };
-      window.addEventListener("scroll", scroll, { passive: true });
-      scroll();
       setInterval(function () { vt.textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 1000);
+    }
+    var vc = document.getElementById("v-count"), vcw = document.getElementById("v-count-wrap");
+    if (vc && vcw && window.fetch) {
+      var seen = false;
+      try { seen = localStorage.getItem("counted") === "1"; } catch (e) {}
+      var base = "https://abacus.jasoncameron.dev/";
+      fetch(base + (seen ? "get" : "hit") + "/joannemiki57-site/visitors")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (typeof d.value !== "number" || d.value < 1) return;
+          vc.textContent = d.value.toLocaleString("en-US");
+          var w = document.getElementById("v-count-word");
+          if (w) w.textContent = d.value === 1 ? "visitor" : "visitors";
+          vcw.hidden = false;
+          if (!seen) { try { localStorage.setItem("counted", "1"); } catch (e) {} }
+        })
+        .catch(function () {});
     }
 
     // Click a figure, poster, or photo to see it full size.
