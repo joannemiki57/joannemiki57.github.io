@@ -35,7 +35,7 @@ ABOUT_HTML = """
 
 <p>I'm advised by <a href="https://engineering.wisc.edu/directory/profile/hantang-qin/">Prof. Hantang Qin</a> in the <a href="https://feap.wiscweb.wisc.edu/">FEAP Lab</a>. Before Madison I did my B.S. in Industrial Engineering at <a href="https://www.ajou.ac.kr/en/index.do">Ajou University</a> in Korea, first in my class, and this past summer I was at Purdue's LAMM.</p>
 
-<p>I like to learn new stuff! Outside the lab I play violin (<a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">once on TV</a>), build Lego, and keep a long list of movies and books.</p>
+<p>I like to learn new stuff! Outside the lab I play violin (<a href="https://www.youtube.com/watch?v=-GKmjYU99sQ&amp;t=1438s">once on TV</a>), make things with my hands, and keep a long list of movies and books.</p>
 """
 
 # (date, html). Newest first.
@@ -867,7 +867,7 @@ def build_about():
 <h2 class="section-title">Selected coursework</h2>
 {skills_html(COURSEWORK)}
 
-<h2 class="section-title">Watching</h2>
+<h2 class="section-title">Movies</h2>
 {movies_html()}
 
 <div class="visit" aria-live="off"><span class="visit-label">Your visit</span><span><b id="v-time">0s</b> on this page</span></div>
