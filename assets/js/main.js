@@ -101,7 +101,7 @@
       }
     });
 
-    // "Right now": time on page, plus this month's visitor count (each browser counted once a month).
+    // "Your visit": time on page, plus this month's visitor count (each browser counted once a month).
     var vt = document.getElementById("v-time");
     if (vt) {
       var t0 = Date.now();
