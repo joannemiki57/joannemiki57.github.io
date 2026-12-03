@@ -517,6 +517,43 @@ def journey_html():
 </div>"""
 
 
+# Recent movies from my Kinolights "watched" list, newest first.
+# (kinolights id, title, year, my rating or "", poster path on the Kinolights CDN)
+KINOLIGHTS = "https://kinolights.com/user/409631"
+MOVIES = [
+    (144328, "Possible Love", 2026, "", "content_poster/202610/15/f0e88828-b007-4c5c-bc72-b40244e2e9c3.jpeg"),
+    (104666, "Heartbeat", 2023, "", "content_poster/202307/12/d7cda809-7141-4d86-8c01-ceb657574d08.jpg"),
+    (51791, "17 Again", 2009, "", "content_poster/202307/12/5c9f194f-5287-4515-8ac7-8628794bd070.jpg"),
+    (77625, "The Two Popes", 2019, "4.0", "content_poster/202307/12/0298700d-ecfd-439d-8293-66809e4ea7ef.jpg"),
+    (46628, "Sherlock Holmes", 2009, "", "content_poster/202307/12/6cd45e6f-f206-46c5-a5d4-9965459dbf97.jpg"),
+    (38941, "Lost in Translation", 2003, "", "content_poster/202307/12/8c1d6c50-5df0-4f54-afa5-1a96d3b95385.jpg"),
+    (145054, "One Battle After Another", 2025, "4.5", "content_poster/202508/26/9bdacf10-fb2a-4537-b9cf-463dcca3261b.jpeg"),
+    (145509, "Hamnet", 2025, "", "content_poster/202602/02/48fe5e56-74cc-4cb7-ace8-dab9d3cd8d01.jpeg"),
+]
+
+
+def stars(r):
+    if not r:
+        return ""
+    v = float(r)
+    full = int(v)
+    return "★" * full + ("½" if v - full >= 0.5 else "")
+
+
+def movies_html():
+    cards = []
+    for mid, title, year, rating, poster in MOVIES:
+        st = stars(rating)
+        cards.append(
+            f'<a class="movie" href="https://kinolights.com/season/{mid}" target="_blank" rel="noopener">'
+            f'<img src="https://file-dit.kinolights.com/fit-in/300x0/original/{poster}" alt="{esc(title)} poster" loading="lazy">'
+            f'<span class="movie-title">{esc(title)}</span>'
+            + (f'<span class="movie-stars" aria-label="{rating} out of 5">{st}</span>' if st else "")
+            + "</a>")
+    return (f'<div class="movies">{"".join(cards)}</div>'
+            f'<p class="movies-note">From my <a href="{KINOLIGHTS}" target="_blank" rel="noopener">Kinolights</a>, where I log what I watch.</p>')
+
+
 # Coursework from the CV education section, shown as tags on the about page.
 COURSEWORK = [
     ("UW–Madison", ["Facilities Planning", "Signals and Systems",
@@ -829,6 +866,11 @@ def build_about():
 
 <h2 class="section-title">Selected coursework</h2>
 {skills_html(COURSEWORK)}
+
+<h2 class="section-title">Watching</h2>
+{movies_html()}
+
+<div class="visit" aria-live="off"><span class="visit-label">This visit</span><span><b id="v-time">0s</b> on this page</span><span><b id="v-scroll">0%</b> deepest scroll</span></div>
 """
     write("index.html", page("about", "About", p, body, head_extra=person_schema()))
 

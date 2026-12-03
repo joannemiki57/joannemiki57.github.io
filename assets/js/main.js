@@ -101,6 +101,21 @@
       }
     });
 
+    // "This visit": time on page and deepest scroll, measured only in this browser.
+    var vt = document.getElementById("v-time"), vs = document.getElementById("v-scroll");
+    if (vt && vs) {
+      var t0 = Date.now(), deepest = 0;
+      var fmt = function (s) { var m = Math.floor(s / 60); return m ? m + "m " + (s % 60) + "s" : s + "s"; };
+      var scroll = function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = h > 0 ? Math.round(100 * window.scrollY / h) : 100;
+        if (pct > deepest) { deepest = Math.min(pct, 100); vs.textContent = deepest + "%"; }
+      };
+      window.addEventListener("scroll", scroll, { passive: true });
+      scroll();
+      setInterval(function () { vt.textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 1000);
+    }
+
     // Click a figure, poster, or photo to see it full size.
     var images = document.querySelectorAll(".figure img, .pub-thumb, .gallery img");
     if (images.length) {
