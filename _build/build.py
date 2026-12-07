@@ -324,7 +324,7 @@ RESEARCH = [
 
 # Smaller projects: grid cards, no page of their own.
 BUILDS = [
-    {"title": "RTOS (Real to Sim)", "icon": "fa-solid fa-robot", "sub": "Co-founder &amp; COO · startup · Oct 2026 – present",
+    {"title": "RTOS (Real to Sim)", "icon": "fa-solid fa-robot", "sub": "Co-founder &amp; COO · startup · Oct 2026 – Jan 2027",
      "text": "One video of a factory floor becomes a digital twin where robots can be tested before anyone buys them.",
      "tags": ["CP-SAT", "MILP", "SimPy"], "url": "https://www.rltosim.com/"},
     {"title": "Enveda CASMI 2026", "icon": "fa-solid fa-flask", "sub": "Kaggle competition · Sep 2026 – present",
@@ -630,7 +630,7 @@ CV_SECTIONS = [
         ("10th Ajou Hidden Champion Contest, 1st Place", "Aug 2023", "", []),
     ]),
     ("Entrepreneurship", [
-        ("Co-Founder &amp; COO, RTOS (Real to Sim), <a href=\"https://www.rltosim.com/\">rltosim.com</a>", "Oct 2026 – present", "",
+        ("Co-Founder &amp; COO, RTOS (Real to Sim), <a href=\"https://www.rltosim.com/\">rltosim.com</a>", "Oct 2026 – Jan 2027", "",
          ["Turns one site video into a robot-ready digital twin (3D Gaussian splatting, Isaac Sim) for pre-deployment testing"]),
         ("Co-Technical Lead, NSF I-Corps Quantum+X", "Sep – Oct 2026", "",
          ["Interviewed quantum-industry leaders (Quantinuum, Microsoft Quantum, IonQ, and others) on AI for fusion research"]),
@@ -653,7 +653,7 @@ CV_SECTIONS = [
     ]),
     ("Leadership &amp; Service", [
         ("Notetaker, McBurney Disability Resource Center, UW–Madison", "Sep 2025 – May 2026", "", []),
-        ("Public Relations Manager and Data Science Team Member, LikeLion US, UW–Madison", "Jan 2026 – present", "", []),
+        ("Vice President and Data Science Team Member, LikeLion US, UW–Madison", "Jan 2026 – present", "", []),
         ("Vice President and Treasurer, WAI Career Organization, Ajou University IE", "Sep 2023 – Aug 2024", "", []),
     ]),
     ("Technical Skills", [
